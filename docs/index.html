@@ -1,0 +1,4283 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Happy eBook" />
+  <meta name="description" content="一本寫給知識工作者、教師、講師與個人創作者的 AI 出版實戰指南。" />
+  <title>用 AI 出版一本書</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="styles/epub.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">用 AI 出版一本書</h1>
+<p class="subtitle">從主題規劃、AI 寫稿、EPUB 製作到 Google Play Books
+上架</p>
+<p class="author">Happy eBook</p>
+</header>
+<h1 id="用-ai-出版一本書">用 AI 出版一本書</h1>
+<p>副標：從主題規劃、AI 寫稿、EPUB 製作到 Google Play Books 上架</p>
+<h2 id="目錄">目錄</h2>
+<ul>
+<li><p>前言：為什麼現在適合用 AI 出書？</p></li>
+<li><p><strong>第一部：開始用 AI 規劃一本書</strong></p></li>
+<li><p>第 1 章：AI 出版不是叫 AI 幫你亂寫</p></li>
+<li><p>第 2 章：第一次和 AI 討論你的書</p></li>
+<li><p>第 3 章：把 AI 對話變成書稿系統</p></li>
+<li><p>第 4 章：設計你的 AI 出版工具鏈</p></li>
+<li><p><strong>第二部：把想法寫成可出版書稿</strong></p></li>
+<li><p>第 5 章：選題與讀者定位</p></li>
+<li><p>第 6 章：用 AI 產生大綱</p></li>
+<li><p>第 7 章：用 AI 協助寫稿</p></li>
+<li><p>第 8 章：校對、審稿與內容驗證</p></li>
+<li><p><strong>第三部：把書做成可發布產品</strong></p></li>
+<li><p>第 9 章：封面與插圖設計</p></li>
+<li><p>第 10 章：製作 EPUB</p></li>
+<li><p>第 11 章：Google Play Books 上架</p></li>
+<li><p><strong>第四部：宣傳、延伸與版本管理</strong></p></li>
+<li><p>第 12 章：SEO 與社群宣傳</p></li>
+<li><p>第 13 章：一本書，多平台內容轉換</p></li>
+<li><p>第 14 章：AI 出版完整檢查表</p></li>
+</ul>
+<h1 id="前言為什麼現在適合用-ai-出書">前言：為什麼現在適合用 AI
+出書？</h1>
+<h2 id="本章目標">本章目標</h2>
+<ul>
+<li>理解 AI 如何降低個人出版門檻。</li>
+<li>釐清 AI 不會自動完成一本好書。</li>
+<li>建立本書使用的出版工作流觀念。</li>
+</ul>
+<h2 id="核心觀念">核心觀念</h2>
+<p>過去要出版一本書，通常需要出版社、編輯、設計、排版與通路資源。現在個人創作者可以用
+Markdown 管理原稿，用 AI 協助整理內容，用 Pandoc 產生
+EPUB，再把成品上架到電子書平台。這讓出版從大型專案，變成一個可以分階段完成的個人工作流。</p>
+<p>但門檻降低，不代表品質會自動提高。AI
+可以協助整理想法、產生大綱、撰寫初稿與檢查文字，但一本書仍然需要清楚定位、可信內容、編輯判斷與發行流程。出版不是把提示詞丟給
+AI 後等待成品，而是把 AI 放進一套可控的工作流。</p>
+<p>本書的核心方法是：先定義讀者與問題，再用 AI
+協助完成每一個小任務。你不需要一開始就寫出完整書稿，而是逐步產出可以檢查、可以修改、可以轉檔的材料。</p>
+<p>讀完本書，你應該會完成七種產出：</p>
+<table>
+<thead>
+<tr>
+<th>產出</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書籍定位句</td>
+<td>說清楚這本書寫給誰、解決什麼問題</td>
+</tr>
+<tr>
+<td>主大綱與章節卡</td>
+<td>讓每章都有目標、讀者問題與產出物</td>
+</tr>
+<tr>
+<td>章節初稿</td>
+<td>把 AI 對話整理成可修訂的 Markdown 原稿</td>
+</tr>
+<tr>
+<td>審稿與查證清單</td>
+<td>找出空泛段落、事實風險與平台待查事項</td>
+</tr>
+<tr>
+<td>EPUB 與 HTML 測試版</td>
+<td>檢查書稿是否能轉成可閱讀的成品</td>
+</tr>
+<tr>
+<td>上架資料草稿</td>
+<td>準備書名、副標、描述、關鍵字與 metadata（書籍資訊）</td>
+</tr>
+<tr>
+<td>宣傳與延伸素材</td>
+<td>將書稿轉成社群文案、文章、課程或工作坊素材</td>
+</tr>
+</tbody>
+</table>
+<p>你也不需要一開始就懂程式、GitHub 或 EPUB
+製作。這本書會先帶你完成作者最需要的部分：主題、讀者、大綱、初稿與審稿。等內容逐漸穩定後，再回頭處理
+Markdown、Pandoc、EPUBCheck
+與上架資料。換句話說，你可以先用作者的方式開始，再逐步接觸技術流程。</p>
+<h3 id="ai-可以降低的成本">AI 可以降低的成本</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>工作</th>
+<th>傳統痛點</th>
+<th>AI 可協助的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主題整理</td>
+<td>想法零散，不知道從哪裡開始</td>
+<td>協助分類、比較方向、整理讀者問題</td>
+</tr>
+<tr>
+<td>大綱設計</td>
+<td>容易想到什麼寫什麼</td>
+<td>產生多版大綱供作者比較</td>
+</tr>
+<tr>
+<td>初稿撰寫</td>
+<td>空白頁壓力大</td>
+<td>依照章節目標產生可修改初稿</td>
+</tr>
+<tr>
+<td>編輯校對</td>
+<td>自己難以看出盲點</td>
+<td>檢查重複、邏輯跳躍與語氣不一致</td>
+</tr>
+<tr>
+<td>宣傳素材</td>
+<td>不知道怎麼介紹自己的書</td>
+<td>產生不同平台的文案草稿</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-不能取代的責任">AI 不能取代的責任</h3>
+<p>AI
+不能替作者決定書的責任邊界。你仍然需要確認內容是否符合讀者需求、是否有自己的經驗與觀點、是否引用了未經查證的資訊，以及是否做出過度承諾。</p>
+<p>尤其是涉及平台規則、定價、上架流程、工具功能、圖片授權與法律問題時，必須標記「需要人工查證」。AI
+可以提醒你要查什麼，但不能保證資訊在出版當下仍然正確。</p>
+<h3 id="本書導讀你是哪一種作者">本書導讀：你是哪一種作者？</h3>
+<p>你不一定要從頭到尾用同一種速度閱讀本書。請先找到最接近自己的狀態，再決定閱讀路線。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>你是哪一種作者</th>
+<th>建議讀法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完全沒用過 AI</td>
+<td>從前言開始順讀，特別留意第 2 章的第一次對話</td>
+</tr>
+<tr>
+<td>已會用 ChatGPT 或 Gemini</td>
+<td>快速讀第 1 章，重點讀第 3 章的對話收斂流程</td>
+</tr>
+<tr>
+<td>熟悉 AI 工具與工作流</td>
+<td>重點讀第 4 章，建立工具鏈與治理方式</td>
+</tr>
+<tr>
+<td>已有自己的工作流</td>
+<td>重點讀第 6 到 8 章，以及第 10 到 14 章的製作、上架與檢查</td>
+</tr>
+<tr>
+<td>只想先完成書稿</td>
+<td>先讀第 5 到 8 章，完成定位、大綱、寫稿與審稿</td>
+</tr>
+<tr>
+<td>已準備上架</td>
+<td>直接讀第 10 到 14 章，檢查 EPUB、上架資料、行銷與總控表</td>
+</tr>
+</tbody>
+</table>
+<h3 id="如果你只有一週">如果你只有一週</h3>
+<p>如果你現在只想先做出第一個可讀版本，不必一次完成所有治理文件與上架素材。請先完成這七件事：</p>
+<table>
+<thead>
+<tr>
+<th>天數</th>
+<th>最小任務</th>
+<th>完成標準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 天</td>
+<td>寫出定位句</td>
+<td>能說清楚讀者、痛點與讀完成果</td>
+</tr>
+<tr>
+<td>第 2 天</td>
+<td>產生主大綱</td>
+<td>至少有 8 到 12 個章節方向</td>
+</tr>
+<tr>
+<td>第 3 天</td>
+<td>建立章節卡</td>
+<td>每章都有目標、讀者問題與產出物</td>
+</tr>
+<tr>
+<td>第 4 天</td>
+<td>試寫一章</td>
+<td>完成一章 Markdown 初稿</td>
+</tr>
+<tr>
+<td>第 5 天</td>
+<td>做一次審稿</td>
+<td>列出空泛段落、缺案例與待查資訊</td>
+</tr>
+<tr>
+<td>第 6 天</td>
+<td>轉出測試版</td>
+<td>產生 <code>book.md</code>、HTML 或 EPUB 測試檔</td>
+</tr>
+<tr>
+<td>第 7 天</td>
+<td>補上架草稿</td>
+<td>寫出書籍描述、關鍵字與下一步清單</td>
+</tr>
+</tbody>
+</table>
+<p>這是一條快速路線，不是正式上架標準。它的目的，是讓你先擁有一個可以被閱讀、被修改、被討論的版本。</p>
+<h3 id="查證標記">查證標記</h3>
+<p>本書會用「【查證】」標記可能隨時間改變、需要人工確認的事項。常見項目包含平台規則、價格、尺寸、工具功能、授權、稅務與付款設定。</p>
+<p>看到「【查證】」時，請不要把該資訊視為最終答案。它代表你需要在正式出版前查看官方文件、實際操作後台，或請相關專業人士確認。</p>
+<p>後續章節會盡量使用同一種短框格式：</p>
+<pre class="text"><code>【查證】正式出版前請確認：
+- 平台或工具規則是否更新
+- 價格、尺寸、授權或操作流程是否仍然正確
+- 是否已記錄來源、日期與負責人</code></pre>
+<h2 id="實作流程">實作流程</h2>
+<ol type="1">
+<li>寫下你想解決的讀者問題。</li>
+<li>用 AI 協助整理主題與章節方向。</li>
+<li>建立原稿、校對、轉檔、上架與宣傳的資料夾。</li>
+<li>每次只推進一個明確任務，例如擴寫一章或整理一份上架描述。</li>
+<li>將所有需要查證的資訊標記出來，避免混入正式稿。</li>
+<li>每完成一批內容，就重新產生 EPUB 與 HTML 檢查結果。</li>
+</ol>
+<h3 id="第一個練習寫下出版起點">第一個練習：寫下出版起點</h3>
+<p>請先用 10 分鐘回答以下問題：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>你的回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我想幫哪一類讀者？</td>
+<td></td>
+</tr>
+<tr>
+<td>讀者現在最困擾的是什麼？</td>
+<td></td>
+</tr>
+<tr>
+<td>我有哪些經驗或素材可以整理？</td>
+<td></td>
+</tr>
+<tr>
+<td>讀者讀完後應該能完成什麼？</td>
+<td></td>
+</tr>
+<tr>
+<td>哪些資訊需要人工查證？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>這張表不用一次寫得完美。它的用途是讓你開始把「想出書」變成「知道要為誰解決什麼問題」。</p>
+<h2 id="ai-提示詞範例">AI 提示詞範例</h2>
+<pre class="text"><code>請你扮演一位電子書企劃編輯，協助我把「我想用 AI 出版一本書」這個想法整理成可執行的出版工作流。
+
+請輸出：
+1. 必要階段
+2. 每階段產出物
+3. AI 可以協助的任務
+4. 作者必須親自判斷的事項
+5. 需要人工查證的資訊
+
+請使用繁體中文、台灣常用語，語氣清楚、實用、中立。</code></pre>
+<h2 id="常見錯誤">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接要求 AI 寫完整本書</td>
+<td>容易內容鬆散、重複且缺乏作者觀點</td>
+<td>先建立定位、大綱與章節標準</td>
+</tr>
+<tr>
+<td>只追求速度</td>
+<td>可能犧牲可信度與可讀性</td>
+<td>保留審稿與驗證時間</td>
+</tr>
+<tr>
+<td>沒有管理檔案</td>
+<td>後續難以修改與轉檔</td>
+<td>使用固定專案結構管理內容</td>
+</tr>
+<tr>
+<td>沒有標記查證事項</td>
+<td>平台資訊或工具功能可能過時</td>
+<td>任何不確定資訊都先標記「需要人工查證」</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一張「出版起點」練習表。</li>
+<li>一句你想幫助哪類讀者的初步描述。</li>
+<li>一份目前已知素材清單。</li>
+<li>一份需要人工查證的資訊清單。</li>
+</ul>
+<h2 id="本章小結">本章小結</h2>
+<ul>
+<li>AI 是出版助理，不是全自動出版者。</li>
+<li>好書需要定位、流程、編輯與驗證。</li>
+<li>本專案用 Markdown 專案（repo）建立可維護的出版系統。</li>
+<li>出版流程可以拆成多個小任務，每個任務都可以被檢查。</li>
+<li>需要人工查證的資訊不要直接放入正式稿。</li>
+</ul>
+<h1 id="第一部開始用-ai-規劃一本書">第一部：開始用 AI 規劃一本書</h1>
+<p>這一部先處理出版起點、AI
+使用邊界、對話收斂與工具鏈。讀完後，你會知道這本書要為誰而寫，也會有一套不把
+AI 對話弄丟的工作方式。</p>
+<h1 id="第-1-章ai-出版不是叫-ai-幫你亂寫">第 1 章：AI 出版不是叫 AI
+幫你亂寫</h1>
+<h2 id="本章目標-1">本章目標</h2>
+<ul>
+<li>分辨 AI 出版與大量生成文字的差異。</li>
+<li>理解 AI 適合協助的出版任務。</li>
+<li>釐清人類作者仍須負責的品質與責任。</li>
+</ul>
+<h2 id="核心觀念-1">核心觀念</h2>
+<p>AI 出版的重點不是讓 AI 替你亂寫，而是讓 AI
+協助你完成重複、繁瑣、需要多版本比較的工作。作者仍然要負責主題選擇、內容判斷、事實查證、語氣控制與最終品質。</p>
+<p>如果把 AI
+當成「自動寫書機」，很容易得到一份看起來完整、實際上沒有觀點的文字。這類內容通常有幾個特徵：段落很順、語氣很肯定、但範例模糊、步驟不具體，也沒有說明限制。讀者讀完後，可能覺得內容合理，卻不知道下一步要做什麼。</p>
+<p>比較好的做法，是把 AI 放在明確任務裡。例如：請 AI
+幫你列出讀者痛點、比較大綱版本、改寫一段太抽象的文字、檢查章節是否重複。每一次使用
+AI，都要有輸入、輸出、判斷標準與人工確認。</p>
+<h3 id="ai-適合協助哪些工作">AI 適合協助哪些工作</h3>
+<table>
+<thead>
+<tr>
+<th>工作類型</th>
+<th>適合程度</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>發想主題</td>
+<td>高</td>
+<td>產生多個方向，再由作者篩選</td>
+</tr>
+<tr>
+<td>產生大綱</td>
+<td>高</td>
+<td>要求多版本並比較優缺點</td>
+</tr>
+<tr>
+<td>撰寫初稿</td>
+<td>中</td>
+<td>以章節目標與小節架構為限制</td>
+</tr>
+<tr>
+<td>校對語句</td>
+<td>高</td>
+<td>檢查錯字、語氣、重複與順序</td>
+</tr>
+<tr>
+<td>事實查證</td>
+<td>低</td>
+<td>只能列出需要查證的項目，不能當作最終來源</td>
+</tr>
+<tr>
+<td>作者觀點</td>
+<td>低</td>
+<td>必須由作者提供經驗、立場與案例</td>
+</tr>
+</tbody>
+</table>
+<h3 id="作者仍要負責的部分">作者仍要負責的部分</h3>
+<p>作者至少要負責以下四件事：</p>
+<ol type="1">
+<li><strong>定位</strong>：這本書為誰而寫，解決什麼問題。</li>
+<li><strong>判斷</strong>：哪些內容值得保留，哪些只是漂亮但空泛的文字。</li>
+<li><strong>驗證</strong>：事實、流程、平台規則與工具功能是否正確。</li>
+<li><strong>承諾</strong>：文案與內容不能承諾超出書籍實際能提供的結果。</li>
+</ol>
+<p>出版內容最後掛的是作者名字，不是 AI 工具名稱。因此，即使初稿由 AI
+協助產生，作者仍然需要為成品負責。</p>
+<p>如果你擔心「用 AI 會不會就不像自己寫的」，可以先把 AI
+限定在整理與提問的角色，而不是直接寫正文。讓 AI
+先幫你列問題、整理素材、比較大綱，再由你決定要寫什麼。這樣比較容易保留作者觀點，也能降低第一次使用
+AI 的心理壓力。</p>
+<p>另一個常見擔心是原創性。比較穩妥的做法是：重要觀點、親身經驗、案例判斷與最終語氣都由作者提供；AI
+協助整理、改寫與檢查。你可以把 AI
+視為編輯會議裡的一位助理，而不是共同作者。</p>
+<h2 id="實作流程-1">實作流程</h2>
+<ol type="1">
+<li>列出你希望 AI 協助的工作，例如大綱、草稿、校對或宣傳文案。</li>
+<li>標記哪些內容必須由作者決定，例如觀點、案例與承諾。</li>
+<li>為每章建立審稿標準。</li>
+<li>把 AI 產出視為初稿，而不是完成稿。</li>
+<li>將 AI 產出分成「可直接修改」、「需要重寫」、「需要查證」三類。</li>
+</ol>
+<h3 id="ai-使用邊界表">AI 使用邊界表</h3>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>可以交給 AI</th>
+<th>作者要確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>章節標題</td>
+<td>提供多種命名方式</td>
+<td>是否符合書籍定位</td>
+</tr>
+<tr>
+<td>實作步驟</td>
+<td>協助整理流程</td>
+<td>是否真的可操作</td>
+</tr>
+<tr>
+<td>範例</td>
+<td>產生初版案例</td>
+<td>是否貼近台灣讀者情境</td>
+</tr>
+<tr>
+<td>工具說明</td>
+<td>整理可能流程</td>
+<td>是否符合最新版工具介面，需要人工查證</td>
+</tr>
+<tr>
+<td>宣傳文案</td>
+<td>產生不同平台草稿</td>
+<td>是否過度承諾</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-1">AI 提示詞範例</h2>
+<pre class="text"><code>請你檢查以下章節草稿，指出哪些段落像是空泛的 AI 文字。
+
+請用表格列出：
+1. 原段落問題
+2. 為什麼讀者可能覺得不實用
+3. 可以補上的具體範例
+4. 建議改寫方向
+5. 是否需要人工查證
+
+請使用繁體中文、台灣常用語，並避免誇張語氣。</code></pre>
+<h2 id="常見錯誤-1">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把 AI 初稿直接出版</td>
+<td>內容可能不準確或沒有個人觀點</td>
+<td>經過人工審稿與修訂</td>
+</tr>
+<tr>
+<td>章節沒有讀者情境</td>
+<td>讀者難以理解為何需要閱讀</td>
+<td>加入具體問題與使用場景</td>
+</tr>
+<tr>
+<td>忽略責任歸屬</td>
+<td>出版內容仍由作者負責</td>
+<td>建立事實查證清單</td>
+</tr>
+<tr>
+<td>每次提示詞都從零開始</td>
+<td>風格與品質不穩</td>
+<td>建立可重複使用的提示詞模板</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-1">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份「AI 可以協助」與「作者必須負責」的任務分界。</li>
+<li>一份 AI 初稿分類規則：可修改、需要重寫、需要查證。</li>
+<li>一個你願意先交給 AI 協助的小任務。</li>
+</ul>
+<h2 id="本章小結-1">本章小結</h2>
+<ul>
+<li>AI 適合協助流程，不應取代作者判斷。</li>
+<li>出版品質來自規劃、編輯與驗證。</li>
+<li>每一章都需要明確目標與審稿標準。</li>
+<li>AI 初稿要經過分類、修訂與查證。</li>
+<li>作者必須負責定位、觀點、事實與承諾。</li>
+</ul>
+<h1 id="第-2-章第一次和-ai-討論你的書">第 2 章：第一次和 AI
+討論你的書</h1>
+<p>第一次打開 AI
+工具時，很多作者會以為自己必須立刻問出一個完美問題。其實更常見的狀況是：你只知道自己想出書，卻還不知道讀者是誰、內容要怎麼分章，也不知道哪些想法值得留下。</p>
+<p>本章先不急著寫稿，而是帶你完成第一場有方向的 AI
+討論。這一章的目標，是讓 AI 幫你問出好問題，而不是讓 AI
+直接交出一本書。</p>
+<h2 id="本章目標-2">本章目標</h2>
+<ul>
+<li>讓從未用過 AI 寫書的作者知道第一步怎麼開始。</li>
+<li>學會用安全、具體、可追問的方式和 AI 對話。</li>
+<li>建立「AI 是討論對象，不是一次交稿機器」的使用習慣。</li>
+</ul>
+<h2 id="核心觀念-2">核心觀念</h2>
+<p>如果你還沒有用過
+AI，不需要一開始就研究所有工具，也不需要先學會複雜提示詞。你只需要先選一個可以穩定使用的
+AI 對話工具，準備一小段自己的書籍想法，然後把 AI
+當成一位可以反覆討論的企劃助理。</p>
+<p>第一次使用 AI 時，最重要的不是問出完美問題，而是讓 AI
+了解你的情境。你可以先提供：你想寫的主題、你想幫助的讀者、你目前有哪些素材、你擔心卡住的地方。AI
+的第一版回答通常只是草稿，真正有用的內容會出現在第二次、第三次追問之後。</p>
+<p>同時，你也要知道界線。不要把個資、未公開客戶資料、合約內容、學生資料、醫療紀錄或任何不該外流的內容直接貼給
+AI。需要使用真實案例時，可以先改寫成匿名、模糊化的版本。</p>
+<h3 id="第一次可以打開哪種工具">第一次可以打開哪種工具</h3>
+<p>本書不綁定單一 AI
+工具。你可以使用自己能取得、能穩定操作、也能接受其資料使用規則的工具，例如
+ChatGPT、Gemini、Claude 或其他 AI
+對話服務。工具名稱與功能可能改變，正式使用前請人工查證最新規則、費用與隱私設定。</p>
+<p>對初學者來說，選工具時先看三件事：</p>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否能用繁體中文順暢對話</td>
+<td>你需要能用自己的語言反覆討論</td>
+</tr>
+<tr>
+<td>是否方便保存對話</td>
+<td>後續要回頭找定位、大綱與提示詞</td>
+</tr>
+<tr>
+<td>是否了解資料使用規則</td>
+<td>不要貼上敏感或不能外流的資料</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第一段對話怎麼開始">第一段對話怎麼開始</h3>
+<p>你可以先不用「請幫我寫一本書」。比較好的起點是請 AI
+先幫你整理問題。</p>
+<pre class="text"><code>我想寫一本電子書，但還沒有完整大綱。
+
+目前想法：
+- 主題：
+- 我想幫助的讀者：
+- 我已有的素材：
+- 我擔心卡住的地方：
+
+請你先不要幫我寫正文。請先問我 8 個問題，協助我釐清這本書的定位、讀者、章節方向與需要查證的地方。</code></pre>
+<p>這個提示詞的重點是「先問問題」。當 AI
+先問你問題，你會比較容易把零散想法說清楚，也能避免太早進入寫稿。</p>
+<h3 id="壞提示詞與好提示詞">壞提示詞與好提示詞</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>壞提示詞</th>
+<th>問題</th>
+<th>改寫後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幫我寫一本書</td>
+<td>太籠統，AI 會自行假設太多</td>
+<td>請先問我 8 個問題，協助我釐清這本書的定位</td>
+</tr>
+<tr>
+<td>幫我寫詳細一點</td>
+<td>不知道要詳細在哪裡</td>
+<td>請每個小節補一個台灣讀者能理解的例子</td>
+</tr>
+<tr>
+<td>幫我潤稿</td>
+<td>任務不明，可能改掉作者語氣</td>
+<td>請只檢查重複、邏輯跳躍與空泛段落</td>
+</tr>
+<tr>
+<td>幫我查 Google Play Books 怎麼上架</td>
+<td>平台資訊可能過時</td>
+<td>請列出我需要人工查證的 Google Play Books 上架項目</td>
+</tr>
+</tbody>
+</table>
+<h3 id="貫穿案例一位簡報講師想出書">貫穿案例：一位簡報講師想出書</h3>
+<p>後續章節會用一個簡單案例輔助說明：</p>
+<pre class="text"><code>作者：林小姐
+背景：企業簡報講師
+想寫的書：給職場新人的簡報入門書
+已有素材：課程投影片、學員常見問題、三篇部落格文章
+目標讀者：第一次要做工作簡報的新鮮人
+讀者成果：完成一份 10 分鐘工作簡報</code></pre>
+<p>這個案例的用途不是提供唯一答案，而是示範一位作者如何從模糊想法開始，逐步完成定位、大綱、初稿、審稿與宣傳素材。</p>
+<h3 id="如果你已經會使用對話式-ai">如果你已經會使用對話式 AI</h3>
+<p>如果你已經常用 ChatGPT、Gemini、Claude 或其他對話式
+AI，可以快速跳過本章的工具入門，但不要跳過「收斂」這件事。你接下來最重要的任務不是問更多問題，而是把既有對話整理成可維護的書稿系統。</p>
+<p>請先回頭檢查你過去的 AI 對話：</p>
+<ul>
+<li>哪些對話是在討論書籍定位？</li>
+<li>哪些對話已經產生大綱？</li>
+<li>哪些內容可以放進正式稿？</li>
+<li>哪些只是發想過程，不應該放進書稿？</li>
+<li>哪些平台、工具或價格資訊需要人工查證？</li>
+</ul>
+<p>下一章會把這些聊天成果整理成 Markdown 原稿與出版專案。</p>
+<h2 id="實作流程-2">實作流程</h2>
+<ol type="1">
+<li>選一個你能穩定使用的 AI 對話工具。</li>
+<li>準備一小段書籍想法，不用完整。</li>
+<li>使用「先問我 8 個問題」提示詞。</li>
+<li>回答 AI 的問題，再請它整理成表格。</li>
+<li>標記你不確定、需要人工查證或不想公開的資訊。</li>
+<li>把整理結果放進你的企劃筆記或 <code>prompts/</code> 草稿。</li>
+</ol>
+<h2 id="ai-提示詞範例-2">AI 提示詞範例</h2>
+<pre class="text"><code>我第一次嘗試用 AI 協助規劃電子書。請你扮演一位有耐心的出版企劃助理。
+
+請先不要幫我寫正文，也不要直接產生完整大綱。請先問我 8 個問題，幫我釐清：
+1. 目標讀者
+2. 讀者痛點
+3. 我已有的素材
+4. 書籍承諾
+5. 可能章節
+6. 需要人工查證的資訊
+
+請使用繁體中文、台灣常用語，語氣清楚、實用、中立。</code></pre>
+<h3 id="追問提示詞範例">追問提示詞範例</h3>
+<pre class="text"><code>請根據我剛剛的回答，整理成一張書籍企劃表。
+
+請包含：
+1. 書籍主題
+2. 目標讀者
+3. 讀者痛點
+4. 讀者讀完後能完成的事
+5. 我可以提供的素材
+6. 需要人工查證的事項
+7. 下一步建議
+
+如果我的回答不夠清楚，請標記「需要補充」，不要自行假設。</code></pre>
+<h2 id="常見錯誤-2">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次就要求 AI 寫完整章節</td>
+<td>容易得到空泛內容</td>
+<td>先請 AI 問問題、整理定位</td>
+</tr>
+<tr>
+<td>貼上敏感資料</td>
+<td>可能有隱私與授權風險</td>
+<td>改寫、匿名化或不要貼</td>
+</tr>
+<tr>
+<td>不追問</td>
+<td>第一版回答通常不夠精準</td>
+<td>至少追問 2 到 3 次</td>
+</tr>
+<tr>
+<td>太相信 AI 的平台資訊</td>
+<td>工具與平台規則可能變動</td>
+<td>標記需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-2">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一段可放入 AI 的初始書籍想法。</li>
+<li>一份 AI 回問你的問題清單。</li>
+<li>一張初步書籍企劃表。</li>
+<li>一份不能貼給 AI 或需要匿名化的資料清單。</li>
+</ul>
+<h2 id="本章小結-2">本章小結</h2>
+<ul>
+<li>第一次使用 AI，不需要追求完美提示詞。</li>
+<li>先讓 AI 問問題，比直接叫 AI 寫書更穩。</li>
+<li>不要把敏感資料直接貼給 AI。</li>
+<li>AI 的價值來自反覆對話、整理與追問。</li>
+<li>你仍然是作者，AI 只是協助你把想法變清楚。</li>
+</ul>
+<h1 id="第-3-章把-ai-對話變成書稿系統">第 3 章：把 AI
+對話變成書稿系統</h1>
+<p>用過一段時間對話式 AI
+的作者，常常會有一種熟悉的混亂：每次對話都有收穫，但收穫散在不同聊天紀錄裡。你記得
+AI
+曾經給過一個好大綱，卻找不到是哪一串；你貼過一段好文案，卻不知道最後有沒有放進正式稿。</p>
+<p>本章要處理的不是「怎麼問 AI」，而是「怎麼把 AI
+對話收成可以出版的材料」。</p>
+<h2 id="本章目標-3">本章目標</h2>
+<ul>
+<li>將零散的 AI 對話整理成可維護的書稿。</li>
+<li>建立對話命名、任務分工與輸出格式。</li>
+<li>避免把聊天紀錄誤當成正式原稿。</li>
+</ul>
+<h2 id="核心觀念-3">核心觀念</h2>
+<p>如果你已經會使用 ChatGPT、Gemini、Claude 或其他對話式
+AI，你可能不缺「怎麼問
+AI」，而是缺一套把對話成果收斂成書稿的方法。很多作者和 AI
+聊了很多，得到許多看起來不錯的段落、大綱與文案，但最後內容散落在不同對話串裡，難以比對、更新，也很難轉成
+EPUB。</p>
+<p>本書建議採用一個簡單原則：</p>
+<pre class="text"><code>對話是工作過程，Markdown 才是書稿來源。</code></pre>
+<p>AI
+對話可以用來發想、比較、改寫與檢查，但每次對話結束後，都應該整理成固定格式，放回
+<code>src/</code>、<code>prompts/</code>、<code>marketing/</code>
+或其他對應資料夾。不要把重要內容只留在聊天紀錄裡。</p>
+<h3 id="對話串要分工">對話串要分工</h3>
+<p>同一個對話串如果同時做定位、大綱、寫稿、審稿與行銷，很容易越聊越亂。比較好的方式是讓每個對話串只負責一種任務。</p>
+<table>
+<thead>
+<tr>
+<th>對話串</th>
+<th>用途</th>
+<th>建議輸出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書籍定位討論</td>
+<td>只討論讀者、痛點、書名、副標</td>
+<td>定位句、讀者痛點表</td>
+</tr>
+<tr>
+<td>大綱討論</td>
+<td>只產生與比較章節架構</td>
+<td>章節大綱、章節卡</td>
+</tr>
+<tr>
+<td>單章寫作</td>
+<td>只處理某一章</td>
+<td>Markdown 章節草稿</td>
+</tr>
+<tr>
+<td>審稿討論</td>
+<td>只列問題，不直接重寫</td>
+<td>問題清單、修訂建議</td>
+</tr>
+<tr>
+<td>行銷文案討論</td>
+<td>只處理上架與社群素材</td>
+<td>描述、貼文、關鍵字</td>
+</tr>
+</tbody>
+</table>
+<p>這樣做的好處是，你可以清楚知道每段對話的目的，也能把結果放到正確檔案，不會在聊天紀錄裡迷路。</p>
+<h3 id="建議的對話命名方式">建議的對話命名方式</h3>
+<p>如果你的 AI 工具有對話命名功能，可以用固定格式：</p>
+<pre class="text"><code>[書名] 任務 - 日期</code></pre>
+<p>範例：</p>
+<pre class="text"><code>用 AI 出版一本書 定位討論 - 2026-05-27
+用 AI 出版一本書 第 6 章大綱 - 2026-05-27
+用 AI 出版一本書 第 8 章審稿 - 2026-05-27</code></pre>
+<p>日期可以幫你回頭追版本。若同一天討論很多次，可以再加上
+<code>v1</code>、<code>v2</code>。</p>
+<h2 id="實作流程-3">實作流程</h2>
+<ol type="1">
+<li>先把既有 AI 對話分成定位、大綱、寫稿、審稿、行銷五類。</li>
+<li>為每一類建立一個對話串或重新命名既有對話。</li>
+<li>每次對話結束前，請 AI 輸出固定格式的整理結果。</li>
+<li>將可放入書稿的內容存入對應的 <code>src/*.md</code>。</li>
+<li>將提示詞模板存入 <code>prompts/</code>。</li>
+<li>將上架與宣傳素材存入 <code>marketing/</code>。</li>
+<li>把需要人工查證的資訊另外列出，不直接混進正式稿。</li>
+</ol>
+<h3 id="對話收尾格式">對話收尾格式</h3>
+<p>每次和 AI 討論完，建議用這段提示詞收尾：</p>
+<pre class="text"><code>請整理以上對話，不要新增新內容。
+
+請輸出：
+1. 本次討論的已決定事項
+2. 尚未決定事項
+3. 可放入書稿的段落
+4. 不適合放進書稿、但可留作備註的內容
+5. 需要人工查證的資訊
+6. 建議存入哪一個章節檔或資料夾
+7. 下一步要做的事</code></pre>
+<p>這段提示詞的重點是「不要新增新內容」。你要的是整理與收斂，而不是讓 AI
+在最後又發想一堆新方向。</p>
+<h3 id="從聊天紀錄搬到-markdown">從聊天紀錄搬到 Markdown</h3>
+<p>把 AI 對話搬進書稿時，可以依照以下順序：</p>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取出決定</td>
+<td>先整理本次對話真的採用的結論</td>
+</tr>
+<tr>
+<td>刪除過程</td>
+<td>移除來回試探、重複與不採用的內容</td>
+</tr>
+<tr>
+<td>改成章節格式</td>
+<td>加上標題、小節、表格與提示詞區塊</td>
+</tr>
+<tr>
+<td>標記查證</td>
+<td>平台、價格、工具功能都標記需要人工查證</td>
+</tr>
+<tr>
+<td>放入檔案</td>
+<td>存入 <code>src/</code>、<code>prompts/</code> 或
+<code>marketing/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="完整-before-after-範例">完整 before / after 範例</h3>
+<p>以下示範一段零散 AI 對話如何變成可保存的出版材料。</p>
+<p>Before：聊天紀錄可能長這樣：</p>
+<pre class="text"><code>作者：我想寫一本給新人的簡報書，主要教 10 分鐘簡報。
+AI：可以分成簡報概念、架構、視覺、演練、常見錯誤。
+作者：我不要太理論，希望讀者可以直接做出一份簡報。
+AI：那可以改成問題、分析、建議三段式。
+作者：好，目標讀者是第一次做工作簡報的職場新人。
+AI：書名可以是《第一次工作簡報》。
+作者：先不要決定書名，請幫我整理目前已確定的內容。</code></pre>
+<p>這段對話如果直接貼進書稿，會混入試探、未決定事項與 AI
+的臨時建議。比較好的做法，是先整理成三份材料。</p>
+<p>第一份：決策紀錄。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已決定</td>
+<td>目標讀者是第一次做工作簡報的職場新人</td>
+</tr>
+<tr>
+<td>已決定</td>
+<td>書籍成果是一份 10 分鐘工作簡報初稿</td>
+</tr>
+<tr>
+<td>已決定</td>
+<td>章節要偏實作，不走純理論</td>
+</tr>
+<tr>
+<td>尚未決定</td>
+<td>書名是否採用《第一次工作簡報》</td>
+</tr>
+<tr>
+<td>需要查證</td>
+<td>公司內部案例、圖片素材與投影片截圖是否可公開</td>
+</tr>
+</tbody>
+</table>
+<p>第二份：可貼入 Markdown 的章節草稿。</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">### 貫穿案例：一位簡報講師想出書</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>作者：林小姐</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>背景：企業簡報講師</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>想寫的書：給職場新人的簡報入門書</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>已有素材：課程投影片、學員常見問題、三篇部落格文章</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>目標讀者：第一次要做工作簡報的新鮮人</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>讀者成果：完成一份 10 分鐘工作簡報初稿</span></code></pre></div>
+<p>第三份：下一步清單。</p>
+<table>
+<thead>
+<tr>
+<th>下一步</th>
+<th>存放位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>補完整定位句</td>
+<td><code>src/02-book-positioning.md</code></td>
+</tr>
+<tr>
+<td>產生三版大綱</td>
+<td><code>src/03-outline-with-ai.md</code></td>
+</tr>
+<tr>
+<td>記錄書名候選</td>
+<td>企劃筆記或決策紀錄</td>
+</tr>
+<tr>
+<td>建立待查項目</td>
+<td><code>docs/fact-check-register.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>After
+的重點不是把對話變漂亮，而是把它拆成可以維護的檔案：正式內容放進
+<code>src/</code>，提示詞放進
+<code>prompts/</code>，待查資訊放進查證清單，未決定事項留在決策紀錄。</p>
+<h2 id="ai-提示詞範例-3">AI 提示詞範例</h2>
+<pre class="text"><code>請把以下 AI 對話紀錄整理成可放入 Markdown 書稿的內容。
+
+請遵守：
+1. 不新增對話中沒有出現的新觀點
+2. 刪除重複、寒暄與未採用的選項
+3. 保留作者已決定採用的內容
+4. 將內容整理成標題、小節、表格或清單
+5. 標記需要人工查證的資訊
+
+請輸出：
+- 建議存入的檔案名稱
+- 可直接貼入書稿的 Markdown
+- 需要作者補充的地方</code></pre>
+<h3 id="決策紀錄提示詞">決策紀錄提示詞</h3>
+<pre class="text"><code>請根據以上對話建立一份決策紀錄。
+
+請列出：
+1. 我們做了哪些決定
+2. 為什麼做這些決定
+3. 放棄了哪些選項
+4. 放棄的原因
+5. 哪些事項尚未決定
+6. 哪些資訊需要人工查證</code></pre>
+<p>決策紀錄可以避免你隔幾天後又重新問同樣問題，也能讓後續修訂有依據。</p>
+<h2 id="常見錯誤-3">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把聊天紀錄當原稿</td>
+<td>對話中有重複、試探與未採用內容</td>
+<td>每次對話結束都整理成 Markdown</td>
+</tr>
+<tr>
+<td>一個對話串處理所有任務</td>
+<td>AI 容易混淆上下文</td>
+<td>每個對話串只負責一種任務</td>
+</tr>
+<tr>
+<td>不記錄決策</td>
+<td>之後不知道為何選這個方向</td>
+<td>建立決策紀錄</td>
+</tr>
+<tr>
+<td>一直開新對話</td>
+<td>前後風格與設定不一致</td>
+<td>用固定對話分類與收尾格式</td>
+</tr>
+<tr>
+<td>只留在 AI 工具裡</td>
+<td>無法轉檔、版本控管與出版</td>
+<td>把正式內容移到專案檔案</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-3">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一套 AI 對話分類方式。</li>
+<li>一份對話命名規則。</li>
+<li>一段對話收尾提示詞。</li>
+<li>一份決策紀錄格式。</li>
+<li>一個把聊天紀錄搬到 Markdown 的流程。</li>
+</ul>
+<h2 id="本章小結-3">本章小結</h2>
+<ul>
+<li>會使用對話式 AI，不代表已經有出版工作流。</li>
+<li>對話是工作過程，Markdown 才是書稿來源。</li>
+<li>每個 AI 對話串應該有明確任務。</li>
+<li>每次對話結束都要整理成可保存、可查證、可轉檔的內容。</li>
+<li>決策紀錄能避免反覆重問與版本混亂。</li>
+</ul>
+<h1 id="第-4-章設計你的-ai-出版工具鏈">第 4 章：設計你的 AI
+出版工具鏈</h1>
+<p>熟悉 AI
+工具的作者，很容易把焦點放在「哪個工具最好」。但出版工作流真正需要的，不是追逐單一工具，而是讓每種工具在流程中扮演清楚角色。工具會更新、改名、收費方式會變，角色設計才是比較穩定的能力。</p>
+<p>本章不是工具排行榜，而是協助你建立一條可替換、可查證、可維護的 AI
+出版工具鏈。</p>
+<p>如果你只想先完成第一本書，可以先略讀本章，記住「每個工具都要有角色」這件事即可。等你開始同時使用多個
+AI 工具、累積多份提示詞或準備正式上架時，再回來補齊工具鏈紀錄、風險
+register（登錄表）與查證 register（登錄表）。</p>
+<h2 id="本章目標-4">本章目標</h2>
+<ul>
+<li>理解不同 AI 工具在出版流程中的角色。</li>
+<li>建立工具選用與替換原則。</li>
+<li>管理提示詞版本、AI 輸出品質與風險。</li>
+</ul>
+<h2 id="核心觀念-4">核心觀念</h2>
+<p>AI
+出版工作流可以分成多種任務：發想、整理、寫稿、審稿、查證、圖像、轉檔、上架與行銷。每一種任務需要的工具特性不同，不應該全部交給同一個對話式
+AI。</p>
+<p>比較成熟的做法是先定義「工具型態」，再選擇實際工具。這樣即使某個工具介面改版或費用改變，你也能替換工具，而不是重寫整套流程。</p>
+<h3 id="工具角色矩陣">工具角色矩陣</h3>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>適合工具型態</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>發想與討論</td>
+<td>對話式 AI</td>
+<td>容易發散，要有收尾格式</td>
+</tr>
+<tr>
+<td>長文件整理</td>
+<td>文件型 AI 或筆記型 AI</td>
+<td>要確認引用來源與上下文</td>
+</tr>
+<tr>
+<td>章節初稿</td>
+<td>對話式 AI</td>
+<td>要有章節卡與語氣規範</td>
+</tr>
+<tr>
+<td>審稿</td>
+<td>對話式 AI 或專用審稿提示詞</td>
+<td>不要和寫稿同一串</td>
+</tr>
+<tr>
+<td>查證</td>
+<td>官方資料與人工確認</td>
+<td>AI 只能列待查清單</td>
+</tr>
+<tr>
+<td>圖像</td>
+<td>生圖工具或設計工具</td>
+<td>注意文字、授權、尺寸</td>
+</tr>
+<tr>
+<td>轉檔</td>
+<td>Pandoc、EPUB 工具</td>
+<td>工具版本要記錄</td>
+</tr>
+<tr>
+<td>上架與行銷</td>
+<td>平台後台、SEO 工具、AI 文案工具</td>
+<td>平台規則需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h3 id="工具選用原則">工具選用原則</h3>
+<p>選工具時，不要只看它是否熱門。請先確認：</p>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>檢查問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可替換</td>
+<td>如果這個工具明天不能用，是否有替代方案？</td>
+</tr>
+<tr>
+<td>可保存</td>
+<td>輸出能否存成 Markdown、文字、圖片或其他通用格式？</td>
+</tr>
+<tr>
+<td>可查證</td>
+<td>工具是否提供來源、版本或操作紀錄？</td>
+</tr>
+<tr>
+<td>可控管</td>
+<td>是否能避免敏感資料外流？</td>
+</tr>
+<tr>
+<td>可重複</td>
+<td>同樣輸入是否能產生穩定可比較的輸出？</td>
+</tr>
+</tbody>
+</table>
+<p>工具鏈的目標不是把所有工具串得很複雜，而是讓每個步驟的輸入、輸出與風險都清楚。</p>
+<h3 id="新手最小工具鏈">新手最小工具鏈</h3>
+<p>如果你完全沒有工具鏈概念，先不要急著建立完整制度。第一本書只需要一張最小工具鏈表：</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>流程</th>
+<th>我現在用什麼</th>
+<th>輸出放哪裡</th>
+<th>風險提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>企劃與大綱</td>
+<td>對話式 AI</td>
+<td>企劃筆記、<code>src/</code></td>
+<td>不採用的版本要刪除或註記</td>
+</tr>
+<tr>
+<td>章節寫作</td>
+<td>對話式 AI</td>
+<td><code>src/*.md</code></td>
+<td>AI 初稿要經過作者修稿</td>
+</tr>
+<tr>
+<td>審稿</td>
+<td>另一串 AI 對話或人工讀稿</td>
+<td>問題清單</td>
+<td>先列問題，不要直接重寫</td>
+</tr>
+<tr>
+<td>查證</td>
+<td>官方資料與人工確認</td>
+<td><code>docs/fact-check-register.md</code></td>
+<td>不用 AI 當最終來源</td>
+</tr>
+<tr>
+<td>轉檔</td>
+<td>Pandoc、EPUBCheck</td>
+<td><code>book.md</code>、<code>output/</code></td>
+<td>記錄工具版本與錯誤訊息</td>
+</tr>
+</tbody>
+</table>
+<p>這張表的用意，是讓你每次使用 AI
+後都知道成果要放回哪裡。等你開始多人協作、上架或改版，再擴充成完整的風險
+register（登錄表）與提示詞版本表。</p>
+<h3 id="林小姐如何設計工具鏈">林小姐如何設計工具鏈</h3>
+<p>林小姐一開始只使用一個對話式
+AI，所有事情都在同一串對話中完成：想書名、產生大綱、寫章節、改文案。幾天後，她發現自己找不到哪一版大綱才是最後版本。</p>
+<p>整理後，她把工具鏈改成這樣：</p>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>工具角色</th>
+<th>存放位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位與大綱</td>
+<td>對話式 AI</td>
+<td>企劃筆記與 <code>src/</code></td>
+</tr>
+<tr>
+<td>章節寫作</td>
+<td>對話式 AI</td>
+<td>單章 Markdown 檔</td>
+</tr>
+<tr>
+<td>審稿</td>
+<td>另一串審稿對話</td>
+<td>問題清單</td>
+</tr>
+<tr>
+<td>查證</td>
+<td>人工查看官方資料</td>
+<td>查證 register（登錄表）</td>
+</tr>
+<tr>
+<td>封面與插圖</td>
+<td>設計工具或生圖工具</td>
+<td><code>assets/</code></td>
+</tr>
+</tbody>
+</table>
+<p>她沒有讓工具鏈變複雜，而是先讓每個工具只負責一種任務。這樣後續即使替換
+AI 工具，也不會打亂整本書的流程。</p>
+<h2 id="實作流程-4">實作流程</h2>
+<ol type="1">
+<li>列出你的出版流程：企劃、大綱、寫稿、審稿、查證、製圖、轉檔、上架、行銷。</li>
+<li>為每個流程指定工具型態，不急著指定品牌。</li>
+<li>記錄你目前使用的實際工具與版本。</li>
+<li>為每個工具標記主要風險，例如隱私、授權、過時資訊或輸出不穩。</li>
+<li>建立提示詞版本紀錄。</li>
+<li>建立 AI 輸出品質評分表。</li>
+<li>建立風險 register（登錄表）與查證 register（登錄表）。</li>
+</ol>
+<h3 id="提示詞版本管理">提示詞版本管理</h3>
+<p>提示詞不是一次性文字，而是出版流程的資產。每次你調整提示詞，都應該知道調整了什麼、為什麼調整、用在哪個階段。</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>提示詞</th>
+<th>用途</th>
+<th>使用階段</th>
+<th>版本</th>
+<th>變更原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chapter-writing.md</code></td>
+<td>章節初稿</td>
+<td>draft</td>
+<td>v1</td>
+<td>建立章節固定格式</td>
+</tr>
+<tr>
+<td><code>editing.md</code></td>
+<td>編輯審稿</td>
+<td>author-review</td>
+<td>v1</td>
+<td>分離問題清單與重寫任務</td>
+</tr>
+<tr>
+<td><code>google-play-metadata.md</code></td>
+<td>上架資料</td>
+<td>marketing</td>
+<td>v1</td>
+<td>產生描述與查證清單</td>
+</tr>
+<tr>
+<td><code>workflow-review.md</code></td>
+<td>流程檢查</td>
+<td>review</td>
+<td>v1</td>
+<td>檢查整體工作流缺口</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-輸出品質評分">AI 輸出品質評分</h3>
+<p>AI 輸出不能只用「看起來順」判斷。建議用 1 到 5 分快速評估：</p>
+<table>
+<thead>
+<tr>
+<th>指標</th>
+<th>1 分</th>
+<th>5 分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>具體度</td>
+<td>多為抽象口號</td>
+<td>有明確案例、步驟與判斷標準</td>
+</tr>
+<tr>
+<td>可操作性</td>
+<td>讀者不知道下一步</td>
+<td>讀者能照表或步驟操作</td>
+</tr>
+<tr>
+<td>讀者貼近度</td>
+<td>像通用文章</td>
+<td>貼近目標讀者情境</td>
+</tr>
+<tr>
+<td>事實風險</td>
+<td>包含未查證資訊</td>
+<td>明確標記查證項目</td>
+</tr>
+<tr>
+<td>作者觀點保留度</td>
+<td>像 AI 通用語氣</td>
+<td>保留作者經驗、案例與取捨</td>
+</tr>
+</tbody>
+</table>
+<p>如果某段內容低於 3 分，不建議直接放入正式稿。</p>
+<h3 id="ai-風險-register登錄表">AI 風險 register（登錄表）</h3>
+<table>
+<thead>
+<tr>
+<th>風險</th>
+<th>可能發生情境</th>
+<th>控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事實錯誤</td>
+<td>AI 說出不存在或過時資訊</td>
+<td>列入查證 register（登錄表）</td>
+</tr>
+<tr>
+<td>平台過時</td>
+<td>上架流程、價格、尺寸改變</td>
+<td>出版前查官方資料</td>
+</tr>
+<tr>
+<td>授權不清</td>
+<td>圖片、字型或引用內容來源不明</td>
+<td>保留來源與授權紀錄</td>
+</tr>
+<tr>
+<td>語氣不一致</td>
+<td>不同章節由不同提示詞產生</td>
+<td>使用固定風格規範</td>
+</tr>
+<tr>
+<td>過度承諾</td>
+<td>文案承諾超出書籍內容</td>
+<td>編輯審稿時檢查</td>
+</tr>
+<tr>
+<td>案例失真</td>
+<td>AI 補出不真實案例</td>
+<td>作者確認或改成假設案例</td>
+</tr>
+<tr>
+<td>隱私外洩</td>
+<td>貼入客戶、學生或合約資料</td>
+<td>匿名化或不貼入 AI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-4">AI 提示詞範例</h2>
+<pre class="text"><code>請檢查我的 AI 出版工具鏈。
+
+請根據以下流程，指出：
+1. 哪些任務適合交給 AI
+2. 哪些任務必須人工完成
+3. 哪些工具角色重複
+4. 哪些輸出沒有保存到 Markdown 或專案檔案
+5. 哪些地方有隱私、授權、事實或平台過時風險
+6. 建議新增的品質檢查點
+
+請用表格呈現，並標記需要人工查證的項目。</code></pre>
+<h2 id="常見錯誤-4">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只追最新工具</td>
+<td>工具變動時流程容易失效</td>
+<td>先定義工具角色，再選工具</td>
+</tr>
+<tr>
+<td>提示詞沒有版本</td>
+<td>不知道哪一版效果較好</td>
+<td>建立提示詞版本表</td>
+</tr>
+<tr>
+<td>AI 輸出只憑感覺判斷</td>
+<td>品質不穩</td>
+<td>使用品質評分表</td>
+</tr>
+<tr>
+<td>查證項目散在各章</td>
+<td>上架前容易漏查</td>
+<td>建立查證 register（登錄表）</td>
+</tr>
+<tr>
+<td>風險沒有集中管理</td>
+<td>隱私、授權、過時資訊混入正式稿</td>
+<td>建立 AI 風險 register（登錄表）</td>
+</tr>
+</tbody>
+</table>
+<p>【查證】正式出版前請確認：實際使用的 AI
+工具資料政策、輸出授權、費用、團隊共享設定與資料保存方式。</p>
+<h2 id="本章完成品-4">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份 AI 工具角色矩陣。</li>
+<li>一份提示詞版本管理表。</li>
+<li>一份 AI 輸出品質評分表。</li>
+<li>一份 AI 風險 register（登錄表）。</li>
+<li>一份查證 register（登錄表）的初步欄位。</li>
+</ul>
+<h2 id="本章小結-4">本章小結</h2>
+<ul>
+<li>成熟的 AI 工作流不依賴單一工具，而是管理工具角色。</li>
+<li>提示詞、品質評分、風險與查證都應該被版本化與文件化。</li>
+<li>AI 可以提高產出速度，但出版品質來自可控管的流程。</li>
+</ul>
+<h1 id="第二部把想法寫成可出版書稿">第二部：把想法寫成可出版書稿</h1>
+<p>這一部把模糊想法變成書籍定位、大綱、章節初稿與審稿清單。讀完後，你不只會有文字，還會知道每一章要解決什麼讀者問題。</p>
+<h1 id="第-5-章選題與讀者定位">第 5 章：選題與讀者定位</h1>
+<p>很多作者不是沒有題目，而是題目太多。今天想寫
+AI，明天想寫職涯，後天又覺得應該整理課程講義。真正的問題不是缺靈感，而是還沒有把「我想寫」轉成「讀者需要」。</p>
+<p>這一章把選題從作者腦中的興趣，整理成讀者看得懂、也願意花時間閱讀的承諾。</p>
+<h2 id="本章目標-5">本章目標</h2>
+<ul>
+<li>找出有讀者需求的書籍主題。</li>
+<li>定義目標讀者與痛點。</li>
+<li>設計書名、副標與核心賣點。</li>
+</ul>
+<h2 id="核心觀念-5">核心觀念</h2>
+<p>選題不是只問自己想寫什麼，也要問讀者正在卡在哪裡、願意花時間解決什麼問題。定位越清楚，AI
+產生的大綱與文案越容易集中。</p>
+<p>一個可出版的主題，通常要同時符合三個條件：作者有足夠素材、讀者有明確需求、內容可以整理成可學習或可操作的流程。如果只有作者有興趣，但讀者不知道為什麼需要，就很容易寫成自我整理筆記，而不是一本對讀者有用的書。</p>
+<p>定位的目的不是限制創作，而是讓每個決定更容易。例如章節要不要保留、案例要不要加入、宣傳文案怎麼寫，都可以回到同一個問題：這是否幫助目標讀者達成書籍承諾？</p>
+<h3 id="選題評估表">選題評估表</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>評估項目</th>
+<th>說明</th>
+<th>檢查問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讀者需求</td>
+<td>是否有人正在面對這個問題</td>
+<td>讀者會用什麼句子描述困擾？</td>
+</tr>
+<tr>
+<td>作者素材</td>
+<td>是否有經驗、案例或研究可寫</td>
+<td>我能提供哪些不是 AI 隨便生成的內容？</td>
+</tr>
+<tr>
+<td>可操作性</td>
+<td>是否能整理成步驟或方法</td>
+<td>讀者照做後能完成什麼？</td>
+</tr>
+<tr>
+<td>差異化</td>
+<td>是否有明確角度</td>
+<td>這本書和一般文章有什麼不同？</td>
+</tr>
+<tr>
+<td>更新成本</td>
+<td>內容是否容易過時</td>
+<td>哪些資訊需要定期查證？</td>
+</tr>
+</tbody>
+</table>
+<h3 id="讀者定位句型">讀者定位句型</h3>
+<p>可以用下面句型快速整理定位：</p>
+<pre class="text"><code>這本書寫給「＿＿＿＿」，
+他們正在面對「＿＿＿＿」，
+讀完後可以完成「＿＿＿＿」，
+本書會用「＿＿＿＿」的方式協助他們。</code></pre>
+<p>範例：</p>
+<pre class="text"><code>這本書寫給想出版電子書但不知道流程的知識工作者，
+他們正在面對主題零散、工具太多、不知道如何上架的問題，
+讀完後可以建立一套從企劃到 EPUB 的出版工作流，
+本書會用 Markdown 專案、AI 提示詞與檢查表協助他們。</code></pre>
+<h3 id="填寫範例簡報講師林小姐">填寫範例：簡報講師林小姐</h3>
+<p>以下用前導章的林小姐作為示範。她不是先請 AI
+寫書，而是先整理定位。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>問題</th>
+<th>林小姐的回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我想幫哪一類讀者？</td>
+<td>第一次要做工作簡報的職場新人</td>
+</tr>
+<tr>
+<td>讀者現在最困擾的是什麼？</td>
+<td>不知道簡報要放什麼、順序怎麼排、如何在 10 分鐘內講清楚</td>
+</tr>
+<tr>
+<td>我有哪些素材？</td>
+<td>課程投影片、學員常見問題、三篇部落格文章</td>
+</tr>
+<tr>
+<td>讀者讀完後能完成什麼？</td>
+<td>完成一份 10 分鐘工作簡報初稿</td>
+</tr>
+<tr>
+<td>哪些資訊需要查證？</td>
+<td>公司內部簡報案例是否可公開、圖片素材授權</td>
+</tr>
+</tbody>
+</table>
+<p>她的定位句可以寫成：</p>
+<pre class="text"><code>這本書寫給第一次要做工作簡報的職場新人，
+他們正在面對內容太多、重點不清、時間有限的問題，
+讀完後可以完成一份 10 分鐘工作簡報初稿，
+本書會用範本、檢查表與案例拆解協助他們。</code></pre>
+<h2 id="實作流程-5">實作流程</h2>
+<ol type="1">
+<li>寫下三個你熟悉且能持續更新的主題。</li>
+<li>為每個主題列出目標讀者、痛點與預期成果。</li>
+<li>產生三組書名與副標。</li>
+<li>選出最容易說清楚、也最容易驗證需求的版本。</li>
+<li>用一句話寫出書籍承諾。</li>
+<li>找 3 位可能讀者確認這個承諾是否聽得懂。</li>
+</ol>
+<h3 id="書名與副標設計">書名與副標設計</h3>
+<p>書名負責讓讀者立刻知道主題，副標負責補上成果、範圍或方法。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>類型</th>
+<th>公式</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主題明確型</td>
+<td>用 X 做 Y</td>
+<td>用 AI 出版一本書</td>
+</tr>
+<tr>
+<td>成果導向型</td>
+<td>從 A 到 B</td>
+<td>從主題規劃到電子書上架</td>
+</tr>
+<tr>
+<td>讀者情境型</td>
+<td>給某類人的方法</td>
+<td>寫給知識工作者的 AI 出版流程</td>
+</tr>
+<tr>
+<td>工具流程型</td>
+<td>工具加工作流</td>
+<td>用 ChatGPT、Markdown 與 Pandoc 製作電子書</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-5">AI 提示詞範例</h2>
+<pre class="text"><code>請你扮演電子書市場企劃，根據以下主題協助我分析目標讀者、主要痛點、書籍承諾、可能書名與副標。
+
+主題：
+我擁有的經驗或素材：
+我想幫助的讀者：
+希望讀者讀完後能完成的事：
+
+請用表格呈現，並避免誇張行銷語氣。請另外列出需要人工訪談或查證的假設。</code></pre>
+<h2 id="常見錯誤-5">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主題太大</td>
+<td>書稿容易失焦</td>
+<td>縮小到明確讀者與明確成果</td>
+</tr>
+<tr>
+<td>只寫自己想寫的</td>
+<td>可能缺乏市場需求</td>
+<td>先訪談或測試讀者反應</td>
+</tr>
+<tr>
+<td>書名太抽象</td>
+<td>讀者看不懂收穫</td>
+<td>副標補上具體情境與成果</td>
+</tr>
+<tr>
+<td>把所有人都當讀者</td>
+<td>內容很難取捨</td>
+<td>先選一個最核心的讀者群</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-5">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一句讀者定位句。</li>
+<li>一份選題評估表。</li>
+<li>三個書名與副標候選。</li>
+<li>一句清楚的書籍承諾。</li>
+<li>一份需要訪談或人工查證的假設清單。</li>
+</ul>
+<h2 id="本章小結-5">本章小結</h2>
+<ul>
+<li>好定位會降低寫作與行銷難度。</li>
+<li>讀者、痛點、成果要一起設計。</li>
+<li>書名與副標是第一層溝通工具。</li>
+<li>選題需要同時考慮讀者需求、作者素材與可操作性。</li>
+<li>書籍承諾越清楚，後續大綱與文案越容易一致。</li>
+</ul>
+<h1 id="第-6-章用-ai-產生大綱">第 6 章：用 AI 產生大綱</h1>
+<p>大綱看起來只是章節列表，但它其實決定了讀者會不會一路讀下去。順序錯了，讀者會覺得跳躍；章節太像，讀者會覺得重複；目標不清，作者自己也會越寫越散。</p>
+<p>本章要做的，是把 AI
+產生的眾多可能性，整理成一條讀者能跟著走的路。</p>
+<h2 id="本章目標-6">本章目標</h2>
+<ul>
+<li>把初步想法轉成章節架構。</li>
+<li>學會產生並比較多版本大綱。</li>
+<li>建立適合教學型電子書的章節安排。</li>
+</ul>
+<h2 id="核心觀念-6">核心觀念</h2>
+<p>大綱是書的骨架。使用 AI
+產生大綱時，不應只接受第一版，而是要求不同角度的版本，再依照讀者學習順序與實作需求調整。</p>
+<p>好的大綱不只是章名列表，而是一條讀者能跟著走的路線。對教學型電子書來說，章節順序通常要從問題意識開始，再進入方法、操作、檢查與應用。讀者每讀完一章，都應該更接近一個明確產出物。</p>
+<p>AI
+很適合用來產生多種可能的大綱。你可以要求它用「學習型」、「實戰型」、「工具型」三種角度設計章節，再比較哪一種最符合你的書籍定位。作者的工作不是選一版直接使用，而是從不同版本中看出缺口與重複，最後整合成自己的版本。</p>
+<h3 id="三種常見大綱方向">三種常見大綱方向</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>大綱方向</th>
+<th>適合情境</th>
+<th>優點</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>學習型</td>
+<td>讀者需要從觀念開始建立</td>
+<td>適合初學者，順序清楚</td>
+<td>不能停在概念，要有練習</td>
+</tr>
+<tr>
+<td>實戰型</td>
+<td>讀者想直接完成一個成果</td>
+<td>行動感強，容易產出作品</td>
+<td>需要補足必要背景知識</td>
+</tr>
+<tr>
+<td>工具型</td>
+<td>書籍重點是工具與流程</td>
+<td>容易整理成教學步驟</td>
+<td>工具資訊容易過時，需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h3 id="章節卡">章節卡</h3>
+<p>在正式寫稿前，建議先為每章建立一張章節卡。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>章名</td>
+<td>讀者一看就知道主題</td>
+</tr>
+<tr>
+<td>本章目標</td>
+<td>讀完後能理解或完成什麼</td>
+</tr>
+<tr>
+<td>讀者問題</td>
+<td>這章要解決哪個卡點</td>
+</tr>
+<tr>
+<td>核心觀念</td>
+<td>本章最重要的一句話</td>
+</tr>
+<tr>
+<td>實作產出</td>
+<td>讀者會完成的表格、清單或檔案</td>
+</tr>
+<tr>
+<td>需要查證</td>
+<td>平台、工具、價格或規則</td>
+</tr>
+</tbody>
+</table>
+<p>章節卡可以避免寫稿時偏離主線。只要某段內容無法對應到章節卡，就要考慮刪除、移到別章，或改成補充資料。</p>
+<h2 id="實作流程-6">實作流程</h2>
+<ol type="1">
+<li>提供主題、讀者、書籍承諾與預期篇幅。</li>
+<li>要求 AI 產生三種大綱版本。</li>
+<li>比較各版本的順序、重複與缺口。</li>
+<li>合併成一份主大綱。</li>
+<li>為每章寫下本章目標與產出物。</li>
+<li>檢查每章是否有明確讀者問題。</li>
+<li>把涉及平台或工具的章節標記為需要人工查證。</li>
+</ol>
+<h3 id="大綱比較表">大綱比較表</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>版本 A</th>
+<th>版本 B</th>
+<th>版本 C</th>
+<th>最終取捨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否符合目標讀者</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否由淺入深</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否有重複章節</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否缺少實作流程</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否有需要查證的內容</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>這張表的重點不是評分，而是幫你看見每個版本的取捨。AI
+產生的大綱越多，越需要用清楚標準收斂。</p>
+<h3 id="比較既有對話中的大綱">比較既有對話中的大綱</h3>
+<p>已經使用過對話式 AI
+的作者，常常不是沒有大綱，而是有太多版本。你可能在不同對話裡產生過「實戰版」、「完整教學版」、「快速上架版」，但沒有整理出最後採用哪一版。</p>
+<p>這時可以把不同版本貼給 AI，要求它只做比較，不要再產生新大綱。</p>
+<pre class="text"><code>以下是我之前用 AI 討論出的三份大綱。請先不要產生新大綱。
+
+請比較：
+1. 哪一份最符合目標讀者
+2. 哪些章節重複
+3. 哪些章節缺少實作產出
+4. 哪些章節應該合併或刪除
+5. 哪些內容需要人工查證
+
+最後請提供一份「合併建議」，但不要直接重寫完整大綱。</code></pre>
+<p>這個做法可以避免 AI 一直產生新版本，卻沒有幫你做取捨。</p>
+<h3 id="ai-大綱範例與作者修正">AI 大綱範例與作者修正</h3>
+<p>以林小姐的簡報書為例，AI 可能產生這樣的大綱：</p>
+<pre class="text"><code>1. 簡報的重要性
+2. 如何做簡報
+3. 簡報設計技巧
+4. 上台表達技巧
+5. 常見錯誤</code></pre>
+<p>這份大綱看起來合理，但問題是太籠統。「如何做簡報」範圍太大，「簡報設計技巧」也沒有說明讀者會完成什麼。作者可以改成更具體的版本：</p>
+<pre class="text"><code>1. 先釐清這場簡報要讓主管知道什麼
+2. 用三段式架構整理 10 分鐘內容
+3. 把資料改成一頁一重點
+4. 用開場、轉場與結尾降低緊張
+5. 用檢查表完成第一次排練</code></pre>
+<p>作者修正的重點，是把抽象章名改成讀者能執行的任務。這也是 AI
+大綱需要人工整理的原因。</p>
+<h2 id="ai-提示詞範例-6">AI 提示詞範例</h2>
+<pre class="text"><code>請根據以下書籍定位，產生三種章節大綱：學習型、實戰型、工具型。
+
+書名：
+目標讀者：
+讀者痛點：
+書籍承諾：
+預計章數：
+寫作風格：
+
+每種大綱請列出：
+1. 章名
+2. 本章目標
+3. 讀者會完成的產出物
+4. 章節順序的設計理由
+5. 可能重複或缺漏的地方
+
+最後請比較三種版本，建議一份整合版大綱。</code></pre>
+<h2 id="常見錯誤-6">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只用第一版大綱</td>
+<td>可能缺少比較與取捨</td>
+<td>至少產生三版再整合</td>
+</tr>
+<tr>
+<td>章節順序跳躍</td>
+<td>初學者難以跟上</td>
+<td>依照學習路徑排序</td>
+</tr>
+<tr>
+<td>每章目的不明</td>
+<td>後續寫稿容易發散</td>
+<td>先寫本章目標</td>
+</tr>
+<tr>
+<td>大綱只有章名</td>
+<td>寫稿時缺少判斷標準</td>
+<td>為每章建立章節卡</td>
+</tr>
+<tr>
+<td>忽略查證成本</td>
+<td>工具型內容容易過時</td>
+<td>先標記需要人工查證的章節</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-6">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>三種 AI 產生的大綱版本。</li>
+<li>一份大綱比較表。</li>
+<li>一份既有 AI 大綱的取捨紀錄。</li>
+<li>一份整合後的主大綱。</li>
+<li>每章一張章節卡。</li>
+<li>一份需要人工查證的章節清單。</li>
+</ul>
+<h2 id="本章小結-6">本章小結</h2>
+<ul>
+<li>大綱需要多版本比較。</li>
+<li>章節順序要符合讀者學習路徑。</li>
+<li>每章都應該有明確目標與產出物。</li>
+<li>章節卡能讓寫稿與審稿更穩定。</li>
+<li>AI 適合產生選項，作者負責整合與取捨。</li>
+</ul>
+<h1 id="第-7-章用-ai-協助寫稿">第 7 章：用 AI 協助寫稿</h1>
+<p>真正開始寫稿時，AI
+最容易讓作者產生錯覺：文字很快出現，好像進度很多。但一章是否可用，不是看字數，而是看讀者讀完後能不能更清楚地採取下一步。</p>
+<p>這一章把「請 AI 寫一章」拆成更可控的寫作任務，讓 AI
+初稿能變成可修、可查、可放進書裡的材料。</p>
+<h2 id="本章目標-7">本章目標</h2>
+<ul>
+<li>學會撰寫章節提示詞。</li>
+<li>要求 AI 產生範例、步驟與表格。</li>
+<li>維持整本書語氣一致。</li>
+</ul>
+<h2 id="核心觀念-7">核心觀念</h2>
+<p>AI
+寫稿最常見的問題是空泛。要得到可用初稿，提示詞必須提供讀者、章節目標、格式要求、語氣限制與範例深度。</p>
+<p>寫稿時不要只對 AI
+說「請幫我寫一章」。這樣得到的內容通常會太廣、太順、太像說明文，缺少真正能讓讀者動手的細節。比較好的方式是先把章節拆成小節，再要求每個小節都包含觀念、步驟、範例與常見錯誤。</p>
+<p>AI
+初稿的價值在於降低空白頁壓力。它可以先幫你鋪出一版結構，但作者要負責加入自己的經驗、取捨與判斷。尤其是教學型電子書，讀者需要的是「照著做會更清楚」，不是只看見一段合理的說明。</p>
+<p>對已經常用對話式 AI
+的作者來說，寫稿時最重要的管理原則是「一章一對話串」。不要在同一個對話裡同時寫第
+1 章、第 6
+章和行銷文案。每一章都有自己的目標、讀者問題、案例與查證項目，分開處理會比較容易維持一致品質。</p>
+<h3 id="一個可用提示詞的組成">一個可用提示詞的組成</h3>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>說明</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色</td>
+<td>指定 AI 的任務角度</td>
+<td>你是一位繁體中文電子書編輯</td>
+</tr>
+<tr>
+<td>讀者</td>
+<td>說明內容要寫給誰</td>
+<td>第一次製作電子書的台灣創作者</td>
+</tr>
+<tr>
+<td>章節目標</td>
+<td>限定本章要完成的事</td>
+<td>讓讀者學會撰寫章節提示詞</td>
+</tr>
+<tr>
+<td>格式</td>
+<td>指定輸出結構</td>
+<td>本章目標、核心觀念、實作流程、提示詞、常見錯誤</td>
+</tr>
+<tr>
+<td>語氣</td>
+<td>控制文字風格</td>
+<td>清楚、實用、中立，不誇張</td>
+</tr>
+<tr>
+<td>限制</td>
+<td>避免不想要的內容</td>
+<td>不使用 emoji，不寫空泛口號</td>
+</tr>
+</tbody>
+</table>
+<h3 id="避免空泛內容的方法">避免空泛內容的方法</h3>
+<p>如果 AI 產生的文字看起來很順，但讀者不知道怎麼做，可以要求 AI
+重新輸出：</p>
+<ul>
+<li>把抽象形容詞改成具體判斷標準。</li>
+<li>每個小節至少補一個例子。</li>
+<li>每個流程步驟都加上檢查方式。</li>
+<li>把「你應該」改成「請完成以下動作」。</li>
+<li>把一般建議改成表格或清單。</li>
+</ul>
+<h3 id="壞提示詞與好提示詞-1">壞提示詞與好提示詞</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>壞提示詞</th>
+<th>問題</th>
+<th>改寫後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>請幫我寫第 1 章</td>
+<td>缺少讀者、目標與格式</td>
+<td>請根據以下章節卡，寫給第一次做工作簡報的新鮮人</td>
+</tr>
+<tr>
+<td>寫得專業一點</td>
+<td>不知道專業的標準</td>
+<td>請用清楚、中立的語氣，補上檢查表與實作步驟</td>
+</tr>
+<tr>
+<td>多加一點內容</td>
+<td>可能只是變冗長</td>
+<td>請每個小節補一個具體案例，並刪除重複段落</td>
+</tr>
+<tr>
+<td>幫我改好</td>
+<td>任務範圍太大</td>
+<td>請先列出問題清單，不要直接重寫整章</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-初稿-vs-編輯後版本">AI 初稿 vs 編輯後版本</h3>
+<p>AI 初稿可能會寫：</p>
+<pre class="text"><code>好的簡報需要清楚的架構與吸引人的視覺設計。作者應該掌握重點，避免放太多文字，並且注意聽眾需求。</code></pre>
+<p>這段話沒有錯，但讀者很難照做。作者可以改成：</p>
+<pre class="text"><code>先把你的 10 分鐘簡報拆成三段：問題、分析、建議。每段只保留一個主句，並用一張投影片支撐它。檢查方式很簡單：如果你無法用一句話說明這張投影片的重點，就先不要放進簡報。</code></pre>
+<p>修稿的方向不是讓文字更華麗，而是讓讀者知道下一步要做什麼。</p>
+<p>林小姐用同一個標準檢查自己的簡報書。她不是要求 AI
+「寫得更專業」，而是要求每段都回答三個問題：讀者現在卡在哪裡、下一步要做什麼、完成後如何檢查。這讓她的章節從一般建議，慢慢變成可照做的練習。</p>
+<h3 id="每次輸出都要能貼回-markdown">每次輸出都要能貼回 Markdown</h3>
+<p>寫稿對話結束前，可以要求 AI 用 Markdown
+輸出，並明確說明要存到哪個檔案。</p>
+<pre class="text"><code>請將本次討論整理成可貼入 Markdown 的章節草稿。
+
+請輸出：
+1. 建議存入的檔案名稱，例如 `src/04-writing-with-ai.md`
+2. 完整 Markdown 內容
+3. 作者需要補充的案例
+4. 需要人工查證的資訊
+5. 不建議放入正式稿的內容
+
+請不要新增本次對話沒有討論過的新觀點。</code></pre>
+<p>這能讓 AI 對話自然接回專案，而不是停留在聊天紀錄。</p>
+<h2 id="實作流程-7">實作流程</h2>
+<ol type="1">
+<li>先寫出章節目標與小節標題。</li>
+<li>指定讀者程度與語氣。</li>
+<li>要求 AI 每段都連到具體操作。</li>
+<li>產出後檢查是否重複、空泛或誇張。</li>
+<li>由作者加入經驗、案例與限制。</li>
+<li>要求 AI 輸出可貼回 Markdown 的版本。</li>
+<li>將修訂後的章節放回 <code>src/</code>。</li>
+<li>執行 <code>scripts/build_book.ps1</code> 重新產生
+<code>book.md</code>。</li>
+</ol>
+<h3 id="章節寫作檢查表">章節寫作檢查表</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>是 / 否</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本章是否有明確讀者問題？</td>
+<td></td>
+</tr>
+<tr>
+<td>每個小節是否有實際用途？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否至少有一個提示詞範例？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否有表格、清單或步驟？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否標記需要人工查證的內容？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否符合本書語氣？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-7">AI 提示詞範例</h2>
+<pre class="text"><code>請根據以下章節大綱撰寫繁體中文初稿。
+
+讀者是第一次嘗試電子書出版的台灣創作者。語氣要清楚、實用、中立。每個小節都要包含可操作步驟，避免空泛口號。
+
+章名：
+本章目標：
+核心觀念：
+必須包含的小節：
+必須加入的表格或清單：
+需要標記人工查證的內容：
+
+請使用以下格式：
+1. 本章目標
+2. 核心觀念
+3. 實作流程
+4. AI 提示詞範例
+5. 常見錯誤
+6. 本章小結</code></pre>
+<h3 id="修訂提示詞範例">修訂提示詞範例</h3>
+<pre class="text"><code>請檢查以下章節草稿，把空泛段落改成更具體的教學內容。
+
+請特別處理：
+1. 補上台灣讀者容易理解的例子
+2. 將抽象建議改成可操作步驟
+3. 刪除重複段落
+4. 標記需要人工查證的資訊
+5. 保持語氣清楚、實用、中立</code></pre>
+<h2 id="常見錯誤-7">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提示詞太短</td>
+<td>AI 無法掌握方向</td>
+<td>提供讀者、目標、格式與語氣</td>
+</tr>
+<tr>
+<td>只要求「寫詳細」</td>
+<td>可能變成冗長廢話</td>
+<td>要求範例、步驟與限制</td>
+</tr>
+<tr>
+<td>每章語氣不同</td>
+<td>閱讀體驗不一致</td>
+<td>建立固定寫作風格</td>
+</tr>
+<tr>
+<td>沒有二次修訂</td>
+<td>初稿問題會被保留下來</td>
+<td>至少做一次結構審稿與一次語氣審稿</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-7">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份可重複使用的章節寫作提示詞。</li>
+<li>一份章節寫作檢查表。</li>
+<li>一段 AI 初稿與作者修稿對照。</li>
+<li>一份單章對話串與 Markdown 輸出規則。</li>
+<li>一份需要補案例、表格或查證的段落清單。</li>
+</ul>
+<h2 id="本章小結-7">本章小結</h2>
+<ul>
+<li>好提示詞能提高初稿可用度。</li>
+<li>章節內容要具體、可操作、可檢查。</li>
+<li>作者仍需補上經驗與判斷。</li>
+<li>寫稿提示詞要包含角色、讀者、目標、格式、語氣與限制。</li>
+<li>每章完成後都要回到 <code>src/</code>，再重新合併
+<code>book.md</code>。</li>
+</ul>
+<h1 id="第-8-章校對審稿與內容驗證">第 8 章：校對、審稿與內容驗證</h1>
+<p>AI
+初稿常常很順，但「順」不等於「好」。有些段落讀起來流暢，卻沒有提供真正的判斷標準；有些步驟看似完整，實際操作時卻少了關鍵前提。</p>
+<p>本章要把文字修順、內容審稿與事實驗證拆開，讓書稿不只好讀，也更可靠。</p>
+<h2 id="本章目標-8">本章目標</h2>
+<ul>
+<li>理解 AI 初稿不等於完成稿。</li>
+<li>建立自我審稿流程。</li>
+<li>檢查事實錯誤與過時資訊。</li>
+</ul>
+<h2 id="核心觀念-8">核心觀念</h2>
+<p>AI
+可以協助找出語句不順、邏輯跳躍與重複內容，但涉及事實、平台規則、價格與流程時，仍需要人工查證。審稿流程應該把「好不好讀」與「對不對」分開處理。</p>
+<p>校對、審稿與驗證是三件不同的事。校對偏向文字層面，例如錯字、標點與語句；審稿偏向內容層面，例如架構、邏輯與讀者理解；驗證則是確認資訊是否正確，例如工具流程、平台規則、費用、授權與圖片規格。</p>
+<p>如果只做校對，很容易得到一份文字通順但不夠可靠的稿件。教學型電子書尤其需要驗證，因為讀者會照著內容操作。只要其中一個步驟過時，讀者就可能卡住。</p>
+<p>已經習慣用對話式 AI
+的作者，要特別注意一件事：不要在同一個對話裡同時寫稿又審稿。當 AI
+剛剛協助你產生某段文字，它很容易順著前文脈絡替內容補理由，反而不容易用讀者角度挑問題。</p>
+<p>比較好的做法是分成兩個對話串：</p>
+<table>
+<thead>
+<tr>
+<th>對話串</th>
+<th>任務</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寫稿對話</td>
+<td>產生章節草稿、補例子、整理流程</td>
+</tr>
+<tr>
+<td>審稿對話</td>
+<td>只列問題、風險、空泛段落與查證項目</td>
+</tr>
+</tbody>
+</table>
+<p>審稿對話最好明確要求「先不要重寫」，讓 AI 先幫你看見問題。</p>
+<h3 id="三層檢查">三層檢查</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>層級</th>
+<th>檢查重點</th>
+<th>AI 可協助</th>
+<th>人工必做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>校對</td>
+<td>錯字、標點、語句順序</td>
+<td>找出語句問題</td>
+<td>確認修改後不改變意思</td>
+</tr>
+<tr>
+<td>審稿</td>
+<td>架構、邏輯、重複、讀者理解</td>
+<td>提出問題清單</td>
+<td>判斷是否符合作者觀點</td>
+</tr>
+<tr>
+<td>驗證</td>
+<td>事實、工具、平台規則</td>
+<td>列出待查項目</td>
+<td>查官方資料或實際操作</td>
+</tr>
+</tbody>
+</table>
+<h3 id="需要人工查證的內容">需要人工查證的內容</h3>
+<p>以下內容不要只依賴 AI：</p>
+<ul>
+<li>Google Play Books 最新上架流程。</li>
+<li>EPUBCheck 最新版本與安裝方式。</li>
+<li>Pandoc 指令是否符合目前版本。</li>
+<li>封面尺寸、圖片格式與平台限制。</li>
+<li>定價、稅務、付款與地區限制。</li>
+<li>引用內容、圖片與字型授權。</li>
+</ul>
+<p>這些資訊可以先在草稿中保留，但要加上「需要人工查證」，等正式出版前再確認。</p>
+<h2 id="實作流程-8">實作流程</h2>
+<ol type="1">
+<li>先檢查章節是否符合目標讀者。</li>
+<li>再檢查段落邏輯與小節順序。</li>
+<li>標記所有需要查證的事實。</li>
+<li>安排初學者預讀，收集不懂的地方。</li>
+<li>修正後再進行格式檢查。</li>
+<li>將審稿問題整理成修訂清單。</li>
+<li>重新產生 EPUB 與 HTML，確認轉檔結果沒有破版。</li>
+</ol>
+<h3 id="初學者預讀問題">初學者預讀問題</h3>
+<p>請找一位接近目標讀者的人，請對方讀完一章後回答：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>這章最清楚的地方是什麼？</td>
+<td></td>
+</tr>
+<tr>
+<td>你在哪一段開始不確定？</td>
+<td></td>
+</tr>
+<tr>
+<td>有沒有看完仍不知道怎麼做的地方？</td>
+<td></td>
+</tr>
+<tr>
+<td>哪個詞或工具需要補充說明？</td>
+<td></td>
+</tr>
+<tr>
+<td>你覺得這章承諾的事有做到嗎？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>預讀的目的不是請對方稱讚，而是找出作者自己看不到的卡點。</p>
+<h3 id="林小姐如何審稿">林小姐如何審稿</h3>
+<p>林小姐請 AI 寫出第一版「10
+分鐘簡報架構」後，發現內容讀起來很順，但每一段都像一般建議。她沒有直接叫
+AI 「寫得更好」，而是把審稿任務拆成三個問題：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>檢查問題</th>
+<th>發現</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讀者照做後能完成什麼？</td>
+<td>只能知道要有開頭、中段、結尾，但不知道怎麼分配時間</td>
+</tr>
+<tr>
+<td>哪些段落太空泛？</td>
+<td>「掌握重點」「注意聽眾需求」缺少判斷標準</td>
+</tr>
+<tr>
+<td>哪些內容需要補案例？</td>
+<td>需要補一個新人做週報簡報的例子</td>
+</tr>
+</tbody>
+</table>
+<p>修訂後，她把「簡報要有清楚架構」改成：「10 分鐘簡報可以分成 2
+分鐘問題、5 分鐘分析、3 分鐘建議」。這樣讀者才知道下一步要怎麼做。</p>
+<h2 id="ai-提示詞範例-8">AI 提示詞範例</h2>
+<pre class="text"><code>請你扮演繁體中文電子書編輯，檢查以下章節是否有邏輯跳躍、重複段落、空泛表述與需要人工查證的事實。
+
+請用表格列出：
+1. 問題段落
+2. 問題類型
+3. 為什麼會影響讀者理解
+4. 修改建議
+5. 是否需要人工查證
+
+請不要直接重寫整章，先提供問題清單。</code></pre>
+<h3 id="事實查證提示詞範例">事實查證提示詞範例</h3>
+<pre class="text"><code>請檢查以下章節，列出所有可能需要人工查證的資訊。
+
+請特別注意：
+1. 平台規則
+2. 工具指令
+3. 價格、費用或尺寸
+4. 法律、授權或商業限制
+5. 可能會隨時間改變的說法
+
+請只列出待查清單，不要假裝已經查證。</code></pre>
+<h2 id="常見錯誤-8">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只校錯字</td>
+<td>無法改善內容品質</td>
+<td>同時檢查結構、邏輯與實用性</td>
+</tr>
+<tr>
+<td>忽略平台資訊更新</td>
+<td>上架流程可能過時</td>
+<td>標記需要人工查證</td>
+</tr>
+<tr>
+<td>沒找讀者預讀</td>
+<td>作者容易看不到盲點</td>
+<td>找初學者測試可讀性</td>
+</tr>
+<tr>
+<td>讓 AI 直接改完整章</td>
+<td>可能改掉作者觀點</td>
+<td>先要求問題清單，再決定怎麼修</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-8">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份章節問題清單。</li>
+<li>一份需要人工查證的資訊清單。</li>
+<li>一個獨立於寫稿對話的審稿對話。</li>
+<li>一份初學者預讀回饋。</li>
+<li>一版修訂後的章節稿。</li>
+</ul>
+<h2 id="本章小結-8">本章小結</h2>
+<ul>
+<li>審稿要分成可讀性、邏輯與事實查證。</li>
+<li>AI 能協助檢查，但不能取代人工確認。</li>
+<li>初學者預讀能找出真正卡住的地方。</li>
+<li>教學型內容必須重視驗證，因為讀者會照著操作。</li>
+<li>需要人工查證的資訊應在正式出版前逐項確認。</li>
+</ul>
+<h1 id="第三部把書做成可發布產品">第三部：把書做成可發布產品</h1>
+<p>這一部處理封面、插圖、EPUB
+與上架資料。重點不是一次學完所有工具，而是把內容整理成能交付、能檢查、能上架的出版成品。</p>
+<h1 id="第-9-章封面與插圖設計">第 9 章：封面與插圖設計</h1>
+<p>讀者第一次遇見一本電子書，通常不是先看內文，而是先看封面、書名與描述。封面不需要解釋所有內容，但它必須讓讀者快速判斷：這是不是一本和我有關的書。</p>
+<p>這一章把封面和插圖視為出版溝通的一部分，而不只是最後補上的裝飾。</p>
+<h2 id="本章目標-9">本章目標</h2>
+<ul>
+<li>理解封面的行銷功能。</li>
+<li>學會撰寫 AI 生圖提示詞。</li>
+<li>建立章節插圖需求清單。</li>
+</ul>
+<h2 id="核心觀念-9">核心觀念</h2>
+<p>封面不是只要好看，而是要讓讀者快速理解主題、類型與專業感。插圖則應該服務內容，例如流程圖、架構圖、檢查表或工具介面示意。</p>
+<p>對電子書來說，封面常常出現在很小的縮圖裡。讀者可能只看到書名、主視覺與大致風格，所以封面要避免過度複雜。清楚的書名、足夠的對比、符合類型的視覺語言，通常比塞滿元素更重要。</p>
+<p>插圖的目的也不是讓書看起來比較熱鬧，而是降低理解成本。只要一張圖能讓讀者更快理解流程、架構或關係，它就有價值。反過來，如果插圖只是裝飾，就可能增加製作與維護成本。</p>
+<h3 id="封面需求表">封面需求表</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>說明</th>
+<th>本書建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書名</td>
+<td>縮圖中仍要清楚</td>
+<td>用 AI 出版一本書</td>
+</tr>
+<tr>
+<td>副標</td>
+<td>說明範圍與成果</td>
+<td>從主題規劃到上架的實戰工作流</td>
+</tr>
+<tr>
+<td>主視覺</td>
+<td>傳達知識整理與出版流程</td>
+<td>書本、文件、流程節點、工作桌</td>
+</tr>
+<tr>
+<td>風格</td>
+<td>符合目標讀者</td>
+<td>專業、清楚、現代，但不要過度科幻</td>
+</tr>
+<tr>
+<td>留白</td>
+<td>方便放文字</td>
+<td>上方或中央保留書名區</td>
+</tr>
+<tr>
+<td>平台規格</td>
+<td>尺寸與格式限制</td>
+<td>需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h3 id="林小姐如何寫封面需求">林小姐如何寫封面需求</h3>
+<p>林小姐一開始想讓封面看起來「有設計感」，但這個要求太抽象，AI
+或設計工具很容易產生漂亮卻不清楚的圖。她改用讀者角度重寫需求：</p>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>林小姐的決定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讀者一眼要知道什麼？</td>
+<td>這是給職場新人的簡報入門書</td>
+</tr>
+<tr>
+<td>封面要傳達什麼感受？</td>
+<td>清楚、可靠、不花俏</td>
+</tr>
+<tr>
+<td>不能出現什麼？</td>
+<td>太多投影片小字、過度科技感、像企業內訓簡報</td>
+</tr>
+<tr>
+<td>縮圖中最重要的是什麼？</td>
+<td>書名與「10 分鐘工作簡報」這個成果</td>
+</tr>
+</tbody>
+</table>
+<p>這樣寫出來的封面需求，比「幫我做一張專業封面」更容易被執行，也更容易檢查成品是否符合定位。</p>
+<h3 id="插圖類型">插圖類型</h3>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>適合內容</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流程圖</td>
+<td>多步驟工作流</td>
+<td>從主題到上架的流程</td>
+</tr>
+<tr>
+<td>架構圖</td>
+<td>概念關係</td>
+<td>AI、作者、讀者與平台的關係</td>
+</tr>
+<tr>
+<td>表格圖</td>
+<td>比較與檢查</td>
+<td>選題評估表</td>
+</tr>
+<tr>
+<td>截圖</td>
+<td>工具操作</td>
+<td>Pandoc 指令或上架後台，需要人工查證</td>
+</tr>
+<tr>
+<td>示意圖</td>
+<td>不適合截圖的抽象概念</td>
+<td>多平台內容轉換</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實作流程-9">實作流程</h2>
+<ol type="1">
+<li>定義封面要傳達的主題與讀者感受。</li>
+<li>收集同類書的封面參考。</li>
+<li>撰寫封面提示詞，指定風格、構圖、文字留白與比例。</li>
+<li>為每章列出是否需要插圖。</li>
+<li>將成品放入 <code>assets/cover/</code> 或
+<code>assets/images/</code>。</li>
+<li>將平台尺寸、格式與授權問題標記為需要人工查證。</li>
+</ol>
+<h3 id="插圖需求清單">插圖需求清單</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>章節</th>
+<th>插圖需求</th>
+<th>檔案建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前言</td>
+<td>AI 出版工作流總覽</td>
+<td><code>assets/images/workflow-overview.png</code></td>
+</tr>
+<tr>
+<td>第 5 章</td>
+<td>選題定位四象限或評估表</td>
+<td><code>assets/images/positioning-map.png</code></td>
+</tr>
+<tr>
+<td>第 6 章</td>
+<td>大綱產生與整合流程</td>
+<td><code>assets/images/outline-workflow.png</code></td>
+</tr>
+<tr>
+<td>第 10 章</td>
+<td>Markdown 到 EPUB 流程</td>
+<td><code>assets/images/epub-pipeline.png</code></td>
+</tr>
+<tr>
+<td>第 11 章</td>
+<td>上架資料準備清單</td>
+<td><code>assets/images/google-play-checklist.png</code></td>
+</tr>
+<tr>
+<td>第 13 章</td>
+<td>一本書轉多平台內容</td>
+<td><code>assets/images/content-repurposing.png</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-9">AI 提示詞範例</h2>
+<pre class="text"><code>請產生一本繁體中文教學型電子書的封面設計提示詞。
+
+書名：用 AI 出版一本書
+副標：從主題規劃、AI 寫稿、EPUB 製作到 Google Play Books 上架
+目標讀者：知識工作者、教師、講師、顧問與個人創作者
+風格：專業、清楚、實用、現代，不要過度科幻
+構圖：保留足夠文字留白，縮圖中書名仍可辨識
+主視覺：書本、文件、流程節點、AI 協作感
+
+請提供 3 種構圖方向，並說明各自適合的讀者感受。</code></pre>
+<h3 id="插圖提示詞範例">插圖提示詞範例</h3>
+<pre class="text"><code>請為教學型電子書設計一張流程圖插圖。
+
+主題：從書籍主題到 EPUB 上架的 AI 出版工作流
+風格：清楚、簡潔、適合繁體中文教材
+內容節點：選題、定位、大綱、寫稿、審稿、EPUB、上架、宣傳
+需求：不要放太多裝飾，重點是流程清楚。請保留可放中文標籤的位置。</code></pre>
+<h2 id="常見錯誤-9">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>封面只追求漂亮</td>
+<td>無法傳達書籍定位</td>
+<td>先確認主題、讀者與類型</td>
+</tr>
+<tr>
+<td>插圖沒有用途</td>
+<td>增加製作成本</td>
+<td>只做能幫助理解的圖</td>
+</tr>
+<tr>
+<td>忽略平台規格</td>
+<td>上架可能需要重做</td>
+<td>標記需要人工查證最新尺寸規範</td>
+</tr>
+<tr>
+<td>文字太小</td>
+<td>縮圖中無法辨識</td>
+<td>先以縮圖尺寸檢查可讀性</td>
+</tr>
+<tr>
+<td>圖片授權不清</td>
+<td>可能影響商業出版</td>
+<td>保留來源與授權紀錄</td>
+</tr>
+</tbody>
+</table>
+<p>【查證】正式出版前請確認：封面尺寸、檔案格式、圖片授權、字型授權與平台縮圖顯示效果。</p>
+<h2 id="本章完成品-9">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份封面設計需求表。</li>
+<li>三種封面構圖方向。</li>
+<li>一份章節插圖需求清單。</li>
+<li>一份圖片規格與授權查證清單。</li>
+</ul>
+<h2 id="本章小結-9">本章小結</h2>
+<ul>
+<li>封面是讀者判斷書籍定位的第一訊號。</li>
+<li>插圖應協助理解，不是單純裝飾。</li>
+<li>平台規格需要人工查證。</li>
+<li>封面提示詞要包含書名、副標、讀者、風格、構圖與限制。</li>
+<li>插圖需求清單能讓後續製作更有秩序。</li>
+</ul>
+<h1 id="第-10-章製作-epub">第 10 章：製作 EPUB</h1>
+<p>當書稿逐漸成形，下一個問題是：它要怎麼從一堆 Markdown
+檔案，變成讀者可以在閱讀器裡打開的電子書？這一步不只關於工具，也關於檔案結構、metadata
+與品質檢查。</p>
+<p>這一章把 EPUB
+製作拆成作者可以理解的流程，讓技術步驟服務出版，而不是讓技術本身變成新的障礙。</p>
+<h2 id="本章目標-10">本章目標</h2>
+<ul>
+<li>理解 Markdown 到 EPUB 的流程。</li>
+<li>認識 <code>metadata.yaml</code> 的用途。</li>
+<li>建立基本轉檔與檢查流程。</li>
+</ul>
+<h2 id="核心觀念-10">核心觀念</h2>
+<p>EPUB 製作可以先從簡單流程開始：用 Markdown 管理原稿，用 metadata
+補充書籍資訊，用 Pandoc 轉檔，再用 EPUBCheck
+檢查。工具版本與安裝方式需要依使用環境人工確認。</p>
+<p>本專案採用「章節原稿」與「轉檔入口」分離的方式。<code>src/</code>
+是每章原稿，<code>book.md</code> 是合併後給 Pandoc
+使用的入口。這樣做的好處是：平常編輯章節時不必面對一個很長的檔案，轉檔時又能得到完整書稿。</p>
+<p>EPUB
+不是單純把文字壓成一個檔案。它還包含目錄、metadata、章節結構、圖片資源與閱讀器相容性。即使轉檔成功，也應該用
+EPUBCheck 做基本檢查。</p>
+<p>如果你目前只想先完成書稿，可以先跳過本章的技術操作。你可以把前面章節完成的
+<code>src/</code> 原稿、<code>book.md</code>、<code>metadata.yaml</code>
+和封面需求交給熟悉 EPUB
+的協作者處理。等你想自己掌握轉檔流程時，再回來照著本章操作。</p>
+<h3 id="作者版與技術版流程">作者版與技術版流程</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>版本</th>
+<th>你要做什麼</th>
+<th>適合誰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作者版</td>
+<td>完成章節、metadata、封面需求與上架資料</td>
+<td>先專注內容、不想碰指令的人</td>
+</tr>
+<tr>
+<td>技術版</td>
+<td>執行合併、Pandoc 轉檔、EPUBCheck 檢查</td>
+<td>想自己掌握製作流程的人</td>
+</tr>
+</tbody>
+</table>
+<p>作者版不是偷懶，而是先把最重要的內容完成。技術版則讓你能重複產生 EPUB
+與 HTML，方便後續更新。</p>
+<h3 id="林小姐如何交接-epub-製作">林小姐如何交接 EPUB 製作</h3>
+<p>林小姐不想一開始就學完所有指令，所以她先整理作者版交接包：</p>
+<table>
+<thead>
+<tr>
+<th>交接項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>章節原稿</td>
+<td>每章一個 Markdown 檔</td>
+</tr>
+<tr>
+<td>書籍資訊</td>
+<td>書名、副標、作者、描述與關鍵字</td>
+</tr>
+<tr>
+<td>封面需求</td>
+<td>目標讀者、視覺方向、文字留白</td>
+</tr>
+<tr>
+<td>查證清單</td>
+<td>平台規則、封面尺寸、圖片授權</td>
+</tr>
+<tr>
+<td>測試需求</td>
+<td>需要產出 EPUB 與 HTML 供試讀</td>
+</tr>
+</tbody>
+</table>
+<p>這樣即使她把轉檔交給協作者，也能清楚說明成品要包含什麼。等第一版穩定後，她再回頭學習
+<code>build_book.ps1</code>、Pandoc 與 EPUBCheck。</p>
+<h3 id="從對話工具或筆記工具搬到-markdown">從對話工具或筆記工具搬到
+Markdown</h3>
+<p>如果你的內容目前散在 AI 聊天紀錄、Google Docs、Notion
+或其他筆記工具裡，轉成 EPUB 前要先整理成
+Markdown。不要直接把整份聊天紀錄貼進
+<code>book.md</code>，那會把討論過程、重複內容和未採用想法一起帶進正式稿。</p>
+<p>建議流程：</p>
+<table>
+<thead>
+<tr>
+<th>來源</th>
+<th>整理方式</th>
+<th>存放位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 聊天紀錄</td>
+<td>先萃取已決定事項與可用段落</td>
+<td><code>src/</code> 或 <code>prompts/</code></td>
+</tr>
+<tr>
+<td>Google Docs</td>
+<td>依章節拆成小檔案</td>
+<td><code>src/*.md</code></td>
+</tr>
+<tr>
+<td>Notion 筆記</td>
+<td>移除內部備註與未採用清單</td>
+<td><code>src/</code> 或 <code>marketing/</code></td>
+</tr>
+<tr>
+<td>社群文案草稿</td>
+<td>依平台分類</td>
+<td><code>marketing/</code></td>
+</tr>
+</tbody>
+</table>
+<p>你可以先用 AI
+幫忙整理格式，但最後要人工確認標題層級、表格、連結與需要查證的資訊。</p>
+<h3 id="本專案轉檔流程">本專案轉檔流程</h3>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>指令或檔案</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>編輯章節</td>
+<td><code>src/*.md</code></td>
+<td>所有章節原稿放在 <code>src/</code></td>
+</tr>
+<tr>
+<td>合併書稿</td>
+<td><code>scripts/build_book.ps1</code></td>
+<td>依序產生 <code>book.md</code></td>
+</tr>
+<tr>
+<td>補書籍資訊</td>
+<td><code>metadata.yaml</code></td>
+<td>書名、作者、語言、出版者等</td>
+</tr>
+<tr>
+<td>產生 EPUB</td>
+<td><code>scripts/build_epub.ps1</code></td>
+<td>輸出到 <code>output/</code></td>
+</tr>
+<tr>
+<td>檢查 EPUB</td>
+<td><code>scripts/check_epub.ps1</code></td>
+<td>呼叫 EPUBCheck</td>
+</tr>
+</tbody>
+</table>
+<h3 id="執行環境檢查">執行環境檢查</h3>
+<p>本專案使用 PowerShell 腳本管理合併、HTML、EPUB 與檢查流程。即使你在
+macOS、Linux 或 Windows 上操作，也都需要確認 <code>pwsh</code>、Pandoc
+與 EPUBCheck 可以在終端機中執行。</p>
+<p>先檢查 PowerShell：</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pwsh <span class="op">-</span>v</span></code></pre></div>
+<p>再檢查 Pandoc：</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>pandoc <span class="op">--</span>version</span></code></pre></div>
+<p>最後檢查 EPUBCheck：</p>
+<div class="sourceCode" id="cb36"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>epubcheck <span class="op">--</span>version</span></code></pre></div>
+<p>如果你不確定指令是否在路徑中，可以用：</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Command</span> pwsh</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Command</span> pandoc</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Command</span> epubcheck</span></code></pre></div>
+<p>確認環境後，再依序執行：</p>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="op">./</span>scripts<span class="op">/</span>build_book<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="op">./</span>scripts<span class="op">/</span>build_html<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="op">./</span>scripts<span class="op">/</span>build_epub<span class="op">.</span><span class="fu">ps1</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="op">./</span>scripts<span class="op">/</span>check_epub<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div>
+<p>【查證】工具安裝方式會依作業系統與版本改變。正式交付前，請記錄
+<code>pwsh</code>、Pandoc 與 EPUBCheck 的版本、安裝來源與測試日期。</p>
+<h3 id="metadata.yaml-的用途"><code>metadata.yaml</code> 的用途</h3>
+<p><code>metadata.yaml</code>
+讓書籍資訊和正文分開管理。常見欄位包含：</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>書名</td>
+</tr>
+<tr>
+<td><code>subtitle</code></td>
+<td>副標</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>作者</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>語言，例如 <code>zh-TW</code></td>
+</tr>
+<tr>
+<td><code>publisher</code></td>
+<td>出版者</td>
+</tr>
+<tr>
+<td><code>rights</code></td>
+<td>權利聲明</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>書籍描述</td>
+</tr>
+</tbody>
+</table>
+<p>正式出版前，作者姓名、出版者、權利聲明與描述都需要再次確認。</p>
+<h2 id="實作流程-10">實作流程</h2>
+<ol type="1">
+<li>確認章節 Markdown 格式乾淨。</li>
+<li>整理 <code>metadata.yaml</code>。</li>
+<li>將 AI 聊天紀錄或筆記工具中的正式內容搬入 <code>src/</code>。</li>
+<li>執行 <code>scripts/build_book.ps1</code> 產生合併版
+<code>book.md</code>。</li>
+<li>使用 <code>scripts/build_epub.ps1</code> 產生 EPUB。</li>
+<li>使用 <code>scripts/check_epub.ps1</code> 檢查檔案。</li>
+<li>必要時用 Sigil 或其他 EPUB
+編輯工具微調。需要人工查證工具版本與操作方式。</li>
+</ol>
+<h3 id="markdown-轉檔前檢查">Markdown 轉檔前檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>標題層級</td>
+<td>每章用 <code>#</code>，章內小節用 <code>##</code> 或
+<code>###</code></td>
+</tr>
+<tr>
+<td>表格</td>
+<td>欄位不要過寬，避免小螢幕難讀</td>
+</tr>
+<tr>
+<td>圖片路徑</td>
+<td>使用相對路徑，確認檔案存在</td>
+</tr>
+<tr>
+<td>程式碼區塊</td>
+<td>標明語言，例如 <code>text</code>、<code>powershell</code></td>
+</tr>
+<tr>
+<td>連結</td>
+<td>確認連結有效，外部資料需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-10">AI 提示詞範例</h2>
+<pre class="text"><code>請檢查以下 Markdown 章節是否適合轉成 EPUB。
+
+請指出：
+1. 標題層級是否一致
+2. 表格是否可能太寬
+3. 圖片路徑是否需要確認
+4. 程式碼區塊是否標示清楚
+5. 哪些外部資訊需要人工查證
+
+請用表格列出問題與修改建議。</code></pre>
+<h3 id="轉檔問題排查提示詞">轉檔問題排查提示詞</h3>
+<pre class="text"><code>以下是 Pandoc 或 EPUBCheck 的錯誤訊息。請協助我判斷可能原因，並列出排查步驟。
+
+錯誤訊息：
+
+請不要假設我的環境，請先列出需要確認的工具版本、檔案路徑與輸入檔。</code></pre>
+<h2 id="常見錯誤-10">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markdown 標題層級混亂</td>
+<td>EPUB 目錄可能錯誤</td>
+<td>統一使用標題層級</td>
+</tr>
+<tr>
+<td>沒有 metadata</td>
+<td>書籍資訊不完整</td>
+<td>維護 <code>metadata.yaml</code></td>
+</tr>
+<tr>
+<td>不檢查 EPUB</td>
+<td>上架前才發現錯誤</td>
+<td>轉檔後執行檢查腳本</td>
+</tr>
+<tr>
+<td>手動修改 <code>book.md</code> 後忘記同步</td>
+<td>章節原稿與合併版不一致</td>
+<td>以 <code>src/</code> 為原稿來源，重新產生 <code>book.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>【查證】正式出版前請確認：Pandoc、EPUBCheck、Sigil 或其他 EPUB
+工具的最新版本、安裝方式與指令是否仍適用。</p>
+<h2 id="本章完成品-10">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份乾淨的 <code>metadata.yaml</code>。</li>
+<li>一個由 <code>src/</code> 重新產生的 <code>book.md</code>。</li>
+<li>一個 EPUB 檔案。</li>
+<li>一個 EPUBCheck 檢查結果。</li>
+<li>一份從 AI 對話或筆記工具搬到 Markdown 的整理流程。</li>
+<li>一份可交給技術協作者的轉檔需求清單。</li>
+</ul>
+<h2 id="本章小結-10">本章小結</h2>
+<ul>
+<li>Markdown 是便於維護的原稿格式。</li>
+<li>EPUB 需要 metadata 與格式檢查。</li>
+<li>工具安裝與平台規則需要人工查證。</li>
+<li>本專案以 <code>src/</code> 作為原稿來源，<code>book.md</code>
+作為轉檔入口。</li>
+<li>每次擴寫後都應重新建置 EPUB 並執行 EPUBCheck。</li>
+</ul>
+<h1 id="第-11-章google-play-books-上架">第 11 章：Google Play Books
+上架</h1>
+<p>上架不是把 EPUB
+丟到平台就結束。讀者在平台上看到的是書名、封面、描述、類別、價格與預覽內容，這些資料共同決定他是否願意點進去了解。</p>
+<p>這一章把上架視為另一種編輯工作：把書整理成平台與讀者都能理解的形式。</p>
+<h2 id="本章目標-11">本章目標</h2>
+<ul>
+<li>整理上架所需的書籍資料。</li>
+<li>撰寫書籍描述與作者介紹。</li>
+<li>建立上架前檢查表。</li>
+</ul>
+<h2 id="核心觀念-11">核心觀念</h2>
+<p>上架不是只有上傳
+EPUB。作者還需要準備書籍描述、類別、關鍵字、價格、預覽比例與封面等資料。Google
+Play Books 的平台規則可能更新，所有操作步驟都需要人工查證。</p>
+<p>上架資料的功能，是讓平台與讀者理解這本書。EPUB
+是內容本身，封面是第一印象，描述是讀者決定是否繼續了解的關鍵，類別與關鍵字則會影響搜尋與分類。這些資料應該和書籍定位一致。</p>
+<p>本章不提供固定不變的平台操作步驟，因為平台後台與規則可能調整。比較穩定的做法，是先建立上架資料清單，正式上架前再對照官方文件與後台介面逐項確認。</p>
+<h3 id="上架資料清單">上架資料清單</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>書名</td>
+<td>用 AI 出版一本書</td>
+<td>已有草稿</td>
+</tr>
+<tr>
+<td>副標</td>
+<td>從主題規劃、AI 寫稿、EPUB 製作到 Google Play Books 上架</td>
+<td>已有草稿</td>
+</tr>
+<tr>
+<td>作者</td>
+<td>Happy eBook</td>
+<td>已確認</td>
+</tr>
+<tr>
+<td>出版者</td>
+<td>同作者</td>
+<td>已確認</td>
+</tr>
+<tr>
+<td>書籍描述</td>
+<td>短描述與長描述</td>
+<td>已有草稿</td>
+</tr>
+<tr>
+<td>封面</td>
+<td><code>assets/cover/cover.svg</code></td>
+<td>已建立 EPUB 內嵌封面</td>
+</tr>
+<tr>
+<td>EPUB</td>
+<td><code>output/ai-book-publishing.epub</code></td>
+<td>可產生</td>
+</tr>
+<tr>
+<td>類別</td>
+<td>依平台分類選擇</td>
+<td>需要人工查證</td>
+</tr>
+<tr>
+<td>關鍵字</td>
+<td>SEO 關鍵字清單</td>
+<td>已有草稿</td>
+</tr>
+<tr>
+<td>定價</td>
+<td>依市場與平台限制設定</td>
+<td>需要人工查證</td>
+</tr>
+<tr>
+<td>預覽比例</td>
+<td>依平台規則設定</td>
+<td>需要人工查證</td>
+</tr>
+</tbody>
+</table>
+<h3 id="平台上架查證矩陣">平台上架查證矩陣</h3>
+<p>不同平台的規則、欄位與限制可能不同。即使本章以 Google Play Books
+為主要情境，正式上架前仍建議建立一張平台查證矩陣；如果你之後要同步上架
+KDP、Readmoo 或其他平台，也可以沿用同一張表。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>查證項目</th>
+<th>要確認的問題</th>
+<th>建議紀錄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>帳號與出版者資料</td>
+<td>是否需要出版者名稱、稅務、付款或身分驗證？</td>
+<td>平台、日期、負責人</td>
+</tr>
+<tr>
+<td>EPUB 檔案</td>
+<td>檔案格式、大小、目錄、語言與 EPUBCheck 是否符合要求？</td>
+<td>檢查結果與檔名</td>
+</tr>
+<tr>
+<td>封面</td>
+<td>尺寸、比例、檔案格式、色彩與文字可讀性是否符合平台規格？</td>
+<td>規格來源與封面版本</td>
+</tr>
+<tr>
+<td>metadata</td>
+<td>書名、副標、作者、語言、出版者與權利聲明是否一致？</td>
+<td><code>metadata.yaml</code> 版本</td>
+</tr>
+<tr>
+<td>類別</td>
+<td>平台目前有哪些可選分類？是否需要 BISAC 或平台自訂類別？</td>
+<td>已選類別與備選類別</td>
+</tr>
+<tr>
+<td>關鍵字</td>
+<td>關鍵字數量、字元限制與禁用詞是否有規範？</td>
+<td>關鍵字清單版本</td>
+</tr>
+<tr>
+<td>書籍描述</td>
+<td>短描述、長描述、HTML 標籤與禁止宣稱是否符合規則？</td>
+<td>描述版本與審稿日期</td>
+</tr>
+<tr>
+<td>定價</td>
+<td>幣別、最低價格、免費策略、折扣與地區限制如何設定？</td>
+<td>定價表與生效日期</td>
+</tr>
+<tr>
+<td>預覽比例</td>
+<td>平台是否允許自訂試讀比例或預覽範圍？</td>
+<td>設定值與理由</td>
+</tr>
+<tr>
+<td>DRM 與權利</td>
+<td>是否啟用 DRM？販售地區、授權範圍與內容權利是否清楚？</td>
+<td>權利設定紀錄</td>
+</tr>
+<tr>
+<td>ISBN</td>
+<td>平台是否需要 ISBN？若不需要，是否仍要自行申請？</td>
+<td>決策紀錄</td>
+</tr>
+<tr>
+<td>內容政策</td>
+<td>AI 內容、教學內容、連結、圖片與引用是否符合平台政策？</td>
+<td>待修項目</td>
+</tr>
+</tbody>
+</table>
+<p>這張表不要只在上架當天填。比較穩的做法，是在封面、metadata
+與描述完成時先填一次，上架前再重新查證一次。</p>
+<h3 id="書籍描述的結構">書籍描述的結構</h3>
+<p>一段好的書籍描述通常包含：</p>
+<ol type="1">
+<li>讀者正在面對的問題。</li>
+<li>本書提供的解決方向。</li>
+<li>讀者會學到的內容。</li>
+<li>適合誰閱讀。</li>
+<li>清楚但不誇張的購買理由。</li>
+</ol>
+<p>描述不需要承諾「保證上架」或「快速賺錢」。比較穩妥的寫法是說明本書提供工作流、範例、提示詞與檢查表，協助讀者降低開始的難度。</p>
+<h3 id="林小姐如何寫上架描述">林小姐如何寫上架描述</h3>
+<p>林小姐一開始的描述是：</p>
+<pre class="text"><code>這是一本教你做好簡報的書，適合所有想提升簡報能力的人。</code></pre>
+<p>這段描述沒有錯，但太廣。她根據前面的定位改成：</p>
+<pre class="text"><code>這本書寫給第一次要做工作簡報的職場新人。你會學到如何在 10 分鐘內說清楚問題、分析與建議，並用檢查表完成第一次排練。書中提供簡報架構、投影片重點整理方式與常見錯誤，協助你完成一份可上台練習的簡報初稿。</code></pre>
+<p>第二版比較清楚，因為它說明了讀者、情境、成果與內容範圍。</p>
+<h2 id="實作流程-11">實作流程</h2>
+<ol type="1">
+<li>整理書名、副標、作者、出版者與描述。</li>
+<li>撰寫短描述與長描述。</li>
+<li>準備類別、關鍵字與定價方案。</li>
+<li>檢查 EPUB 與封面檔。</li>
+<li>上架前確認平台最新規則。【查證】</li>
+<li>上架後記錄實際設定，方便日後更新。</li>
+</ol>
+<h3 id="上架前檢查表">上架前檢查表</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>是否完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EPUB 已通過 EPUBCheck</td>
+<td></td>
+</tr>
+<tr>
+<td>封面尺寸與格式符合平台需求。【查證】</td>
+<td></td>
+</tr>
+<tr>
+<td>書名、副標與 metadata 一致</td>
+<td></td>
+</tr>
+<tr>
+<td>作者名稱已確認</td>
+<td></td>
+</tr>
+<tr>
+<td>書籍描述沒有過度承諾</td>
+<td></td>
+</tr>
+<tr>
+<td>類別與關鍵字已確認</td>
+<td></td>
+</tr>
+<tr>
+<td>定價與地區設定已確認。【查證】</td>
+<td></td>
+</tr>
+<tr>
+<td>預覽比例已確認。【查證】</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-11">AI 提示詞範例</h2>
+<pre class="text"><code>請根據以下書籍定位，產生 Google Play Books 上架用的短描述、長描述、作者介紹、關鍵字與類別建議。
+
+書名：
+副標：
+目標讀者：
+書籍承諾：
+主要章節：
+作者背景：
+
+請標記所有需要人工查證的平台規則。語氣要清楚、實用、中立，不要承諾保證上架或保證收入。</code></pre>
+<h3 id="上架資料檢查提示詞">上架資料檢查提示詞</h3>
+<pre class="text"><code>請檢查以下電子書上架資料是否一致。
+
+請比較：
+1. 書名與副標
+2. metadata.yaml
+3. 書籍描述
+4. 關鍵字
+5. 目標讀者
+
+請指出不一致、過度承諾、需要人工查證的地方。</code></pre>
+<h2 id="常見錯誤-11">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述只介紹作者</td>
+<td>讀者看不出收穫</td>
+<td>以讀者問題與成果撰寫</td>
+</tr>
+<tr>
+<td>忽略類別與關鍵字</td>
+<td>搜尋曝光受影響</td>
+<td>建立 SEO 關鍵字清單</td>
+</tr>
+<tr>
+<td>沒查最新平台規則</td>
+<td>可能上架失敗</td>
+<td>標記需要人工查證</td>
+</tr>
+<tr>
+<td>上架資料與書稿不一致</td>
+<td>讀者期待會落差</td>
+<td>讓描述回到書籍實際內容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-11">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份 Google Play Books 上架資料清單。</li>
+<li>一版短描述與長描述。</li>
+<li>一份類別、關鍵字、定價與預覽比例的查證清單。</li>
+<li>一份上架前檢查表。</li>
+</ul>
+<h2 id="本章小結-11">本章小結</h2>
+<ul>
+<li>上架資料會影響讀者理解與搜尋曝光。</li>
+<li>描述應清楚說明讀者會得到什麼。</li>
+<li>平台規則與價格資訊需要人工查證。</li>
+<li>上架前要確認 EPUB、封面、metadata 與描述一致。</li>
+<li>不要用誇張承諾替代清楚定位。</li>
+</ul>
+<h1 id="第四部宣傳延伸與版本管理">第四部：宣傳、延伸與版本管理</h1>
+<p>這一部把書從單一檔案延伸成宣傳素材、內容資產與後續版本。讀完後，你會有一套出版前後都能持續使用的總控表。</p>
+<h1 id="第-12-章seo-與社群宣傳">第 12 章：SEO 與社群宣傳</h1>
+<p>很多作者把宣傳放到出版之後才開始想，結果上架當天才匆忙寫貼文。比較好的做法，是在寫書期間就累積可分享的觀念、清單與範例，讓宣傳不是硬推銷，而是內容的自然延伸。</p>
+<p>這一章協助你把書籍定位、章節內容與社群文案連在一起。</p>
+<h2 id="本章目標-12">本章目標</h2>
+<ul>
+<li>理解書名與描述的 SEO 作用。</li>
+<li>建立社群宣傳素材。</li>
+<li>規劃部落格與內容導流。</li>
+</ul>
+<h2 id="核心觀念-12">核心觀念</h2>
+<p>宣傳不是出版後才開始。從書名、副標、章節標題到上架描述，都會影響搜尋與分享。AI
+可以協助產生不同平台的文案，但作者要確認語氣與承諾是否符合書的內容。</p>
+<p>SEO
+的重點不是堆關鍵字，而是讓讀者和搜尋系統都能理解這本書在解決什麼問題。對電子書來說，書名、副標、描述、章節名稱、部落格文章與社群貼文都可以形成搜尋入口。</p>
+<p>社群宣傳也不只是貼購買連結。比較有效的做法，是把書中的觀念拆成短文、清單、案例與練習，讓讀者先感受到內容的實用性，再引導到書籍頁面。</p>
+<h3 id="關鍵字分層">關鍵字分層</h3>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>目的</th>
+<th>範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心關鍵字</td>
+<td>直接描述主題</td>
+<td>AI 出書、電子書出版</td>
+</tr>
+<tr>
+<td>工具關鍵字</td>
+<td>對應讀者搜尋工具</td>
+<td>ChatGPT 寫書、Markdown 轉 EPUB</td>
+</tr>
+<tr>
+<td>情境關鍵字</td>
+<td>對應讀者問題</td>
+<td>想出書不知道怎麼開始</td>
+</tr>
+<tr>
+<td>平台關鍵字</td>
+<td>對應上架需求</td>
+<td>Google Play Books 上架</td>
+</tr>
+<tr>
+<td>長尾關鍵字</td>
+<td>捕捉具體需求</td>
+<td>如何用 AI 出版一本電子書</td>
+</tr>
+</tbody>
+</table>
+<h3 id="不同平台的文案角度">不同平台的文案角度</h3>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>適合角度</th>
+<th>文案重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threads</td>
+<td>短觀點、清單、連續貼文</td>
+<td>把一個觀念拆成幾點</td>
+</tr>
+<tr>
+<td>Facebook</td>
+<td>故事、問題、完整說明</td>
+<td>說明為什麼寫這本書</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>專業成長、知識產品化</td>
+<td>強調工作流與個人品牌</td>
+</tr>
+<tr>
+<td>部落格</td>
+<td>搜尋導流與長文教學</td>
+<td>拆解章節內容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實作流程-12">實作流程</h2>
+<ol type="1">
+<li>列出主要關鍵字與長尾關鍵字。</li>
+<li>將關鍵字自然放入書名、副標與描述。</li>
+<li>為 Threads、Facebook、LinkedIn 撰寫不同版本。</li>
+<li>從章節內容延伸部落格文章。</li>
+<li>追蹤讀者回饋並更新文案。</li>
+<li>將有效文案整理回 <code>marketing/</code>，作為後續宣傳素材庫。</li>
+</ol>
+<h3 id="一章轉成三種宣傳素材">一章轉成三種宣傳素材</h3>
+<table>
+<thead>
+<tr>
+<th>章節內容</th>
+<th>可轉換素材</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心觀念</td>
+<td>Threads 短文</td>
+</tr>
+<tr>
+<td>實作流程</td>
+<td>部落格教學</td>
+</tr>
+<tr>
+<td>常見錯誤</td>
+<td>Facebook 貼文</td>
+</tr>
+<tr>
+<td>檢查表</td>
+<td>LinkedIn 專業貼文</td>
+</tr>
+<tr>
+<td>AI 提示詞</td>
+<td>下載素材或試讀內容</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-提示詞範例-12">AI 提示詞範例</h2>
+<pre class="text"><code>請根據以下電子書定位，產生 Threads、Facebook、LinkedIn 三種平台的宣傳文案。
+
+書名：
+副標：
+目標讀者：
+讀者痛點：
+書籍承諾：
+主要章節：
+
+請遵守：
+1. 語氣實用、中立
+2. 不誇張承諾
+3. 不保證收入或成果
+4. 每種平台使用不同角度
+5. 附上可自然放入的關鍵字</code></pre>
+<h3 id="seo-檢查提示詞">SEO 檢查提示詞</h3>
+<pre class="text"><code>請檢查以下書籍描述是否適合 SEO。
+
+請指出：
+1. 主要關鍵字是否自然出現
+2. 讀者問題是否清楚
+3. 書籍承諾是否具體
+4. 是否有關鍵字堆疊
+5. 是否有過度承諾
+
+請提供一版修訂建議。</code></pre>
+<h2 id="常見錯誤-12">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有平台用同一篇文案</td>
+<td>不符合平台語境</td>
+<td>依平台調整長度與語氣</td>
+</tr>
+<tr>
+<td>關鍵字堆疊</td>
+<td>讀起來不自然</td>
+<td>讓關鍵字服務讀者理解</td>
+</tr>
+<tr>
+<td>承諾過度</td>
+<td>可能造成期待落差</td>
+<td>文案要符合書籍實際內容</td>
+</tr>
+<tr>
+<td>只在出版當天宣傳</td>
+<td>曝光時間太短</td>
+<td>出版前就開始分享觀念與片段</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-12">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份主要關鍵字與長尾關鍵字清單。</li>
+<li>Threads、Facebook、LinkedIn 三種文案草稿。</li>
+<li>一份可以延伸成部落格文章的章節清單。</li>
+<li>一份不過度承諾的文案檢查表。</li>
+</ul>
+<h2 id="本章小結-12">本章小結</h2>
+<ul>
+<li>SEO 從書名與描述就開始。</li>
+<li>社群文案要配合平台情境。</li>
+<li>宣傳內容應忠於書籍本身。</li>
+<li>關鍵字應自然服務讀者理解，而不是硬塞。</li>
+<li>書籍章節可以拆成多種宣傳素材。</li>
+</ul>
+<h1 id="第-13-章一本書多平台內容轉換">第 13
+章：一本書，多平台內容轉換</h1>
+<p>一本書完成後，不代表內容的生命結束。對知識工作者來說，書稿可以變成文章、簡報、課程、工作坊，也可以反過來收集讀者回饋，成為下一版修訂的材料。</p>
+<p>這一章把電子書視為一個內容核心，而不是單一輸出品。</p>
+<h2 id="本章目標-13">本章目標</h2>
+<ul>
+<li>將書籍內容轉成多種內容形式。</li>
+<li>規劃文章、簡報、課程與工作坊。</li>
+<li>建立可重複使用的內容轉換流程。</li>
+</ul>
+<h2 id="核心觀念-13">核心觀念</h2>
+<p>一本書不只是單一產品，也可以成為內容資產。章節可以拆成文章，流程可以變成簡報，練習題可以變成課程或工作坊活動。轉換時要保留核心觀點，並依平台調整形式。</p>
+<p>內容轉換不是把書稿複製到不同平台。不同形式有不同節奏：文章需要清楚標題與段落，簡報需要視覺化重點，課程需要學習順序與練習，工作坊需要互動與產出物。AI
+可以協助重新編排，但作者要確認每種形式是否符合使用情境。</p>
+<p>這種做法也能讓一本書的價值延伸更久。出版前，可以先分享部分觀念測試讀者反應；出版後，可以把章節拆成文章、簡報、課程或顧問素材，讓書不只是一次性的上架成果。</p>
+<h3 id="內容轉換對照表">內容轉換對照表</h3>
+<table>
+<thead>
+<tr>
+<th>書籍素材</th>
+<th>可轉換形式</th>
+<th>注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心觀念</td>
+<td>社群短文、部落格文章</td>
+<td>要補讀者情境</td>
+</tr>
+<tr>
+<td>實作流程</td>
+<td>教學文章、簡報、課程單元</td>
+<td>要保留步驟順序</td>
+</tr>
+<tr>
+<td>表格與檢查表</td>
+<td>下載素材、工作坊講義</td>
+<td>欄位要可填寫</td>
+</tr>
+<tr>
+<td>AI 提示詞</td>
+<td>範本包、試讀內容</td>
+<td>要說明使用時機</td>
+</tr>
+<tr>
+<td>常見錯誤</td>
+<td>宣傳貼文、課堂討論題</td>
+<td>要避免恐嚇式語氣</td>
+</tr>
+</tbody>
+</table>
+<h3 id="轉換前先問三個問題">轉換前先問三個問題</h3>
+<ol type="1">
+<li>這段內容要放在哪個平台？</li>
+<li>讀者在該平台有多少注意力與時間？</li>
+<li>讀者看完後應該做什麼？</li>
+</ol>
+<p>如果回答不出第三題，這段內容可能還不適合轉換，或需要先補一個明確行動。</p>
+<h2 id="實作流程-13">實作流程</h2>
+<ol type="1">
+<li>選出適合拆分的章節。</li>
+<li>將每章整理成文章主題。</li>
+<li>將流程與清單轉成簡報架構。</li>
+<li>將實作步驟轉成課程單元。</li>
+<li>為工作坊設計練習與產出物。</li>
+<li>將轉換後素材放入 <code>marketing/</code> 或另建課程資料夾。</li>
+<li>回收讀者回饋，修正下一版書稿。</li>
+</ol>
+<h3 id="章節轉換範例">章節轉換範例</h3>
+<p>以第 5 章「選題與讀者定位」為例：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>形式</th>
+<th>轉換方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部落格文章</td>
+<td>寫成「如何判斷你的電子書主題有沒有讀者需求」</td>
+</tr>
+<tr>
+<td>Threads</td>
+<td>拆成 5 則短文：主題太大、讀者不明、書名抽象、承諾不清、如何修正</td>
+</tr>
+<tr>
+<td>簡報</td>
+<td>做成 8 頁：問題、定位句型、評估表、書名公式、練習</td>
+</tr>
+<tr>
+<td>課程</td>
+<td>設計 30 分鐘單元，讓學員完成自己的定位句</td>
+</tr>
+<tr>
+<td>工作坊</td>
+<td>安排兩人互評，檢查對方的書籍承諾是否清楚</td>
+</tr>
+</tbody>
+</table>
+<h3 id="林小姐如何延伸內容">林小姐如何延伸內容</h3>
+<p>林小姐完成簡報書初稿後，沒有把內容只放在電子書裡。她把其中三個章節轉成不同素材：</p>
+<table>
+<thead>
+<tr>
+<th>書中章節</th>
+<th>延伸素材</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 分鐘簡報架構</td>
+<td>部落格文章</td>
+<td>吸引搜尋「簡報架構」的讀者</td>
+</tr>
+<tr>
+<td>一頁一重點</td>
+<td>LinkedIn 貼文</td>
+<td>分享職場簡報技巧</td>
+</tr>
+<tr>
+<td>排練檢查表</td>
+<td>工作坊講義</td>
+<td>讓學員現場練習</td>
+</tr>
+</tbody>
+</table>
+<p>這樣做的好處是，書不只是上架一次，而是成為她後續教學與行銷的內容核心。</p>
+<h2 id="ai-提示詞範例-13">AI 提示詞範例</h2>
+<pre class="text"><code>請把以下章節內容轉換成三種格式：部落格文章大綱、60 分鐘課程大綱、半日工作坊流程。
+
+請保留核心觀念，並列出各格式需要補充的素材。
+
+章節內容：
+
+請輸出：
+1. 各格式適合的標題
+2. 內容架構
+3. 讀者或學員會完成的產出物
+4. 需要補充的案例、表格或練習
+5. 不適合直接照搬的段落</code></pre>
+<h3 id="社群拆文提示詞">社群拆文提示詞</h3>
+<pre class="text"><code>請將以下章節轉成 5 則 Threads 短文。
+
+要求：
+1. 每則只講一個重點
+2. 語氣清楚、實用、中立
+3. 不誇張承諾
+4. 每則最後給一個小行動
+5. 保留原章節的核心觀點</code></pre>
+<h2 id="常見錯誤-13">常見錯誤</h2>
+<table>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接複製書稿</td>
+<td>不符合平台形式</td>
+<td>依平台重新編排</td>
+</tr>
+<tr>
+<td>忽略互動設計</td>
+<td>課程與工作坊變成朗讀</td>
+<td>加入練習與討論</td>
+</tr>
+<tr>
+<td>內容過度切碎</td>
+<td>失去完整脈絡</td>
+<td>保留核心主線</td>
+</tr>
+<tr>
+<td>每個平台都講一樣的話</td>
+<td>讀者缺乏新鮮感</td>
+<td>依平台安排不同角度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-13">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份章節轉換素材表。</li>
+<li>一個部落格文章大綱。</li>
+<li>一個課程或簡報大綱。</li>
+<li>一個工作坊練習設計。</li>
+<li>一份讀者回饋回收方式。</li>
+</ul>
+<h2 id="本章小結-13">本章小結</h2>
+<ul>
+<li>書籍可以延伸成多種內容資產。</li>
+<li>轉換不是複製，而是重新設計形式。</li>
+<li>每種平台都需要明確產出物。</li>
+<li>AI 可以協助重組內容，但作者要確認平台情境。</li>
+<li>讀者回饋可以反過來改善下一版書稿。</li>
+</ul>
+<h1 id="第-14-章ai-出版完整檢查表">第 14 章：AI 出版完整檢查表</h1>
+<p>走到最後一章，你手上應該已經有主題、大綱、章節、提示詞、上架資料與宣傳素材。最後要做的，不是再增加更多內容，而是確認這些材料是否已經足以支持一次穩定的發布。</p>
+<p>本章是一張出版總控表，協助你判斷：這本書是否已經可以進入上架或公開發布階段。</p>
+<h2 id="本章目標-14">本章目標</h2>
+<ul>
+<li>建立出版前的總檢查流程。</li>
+<li>確認主題、內容、格式、上架與行銷資料。</li>
+<li>規劃出版後更新。</li>
+</ul>
+<h2 id="核心觀念-14">核心觀念</h2>
+<p>出版前的檢查表可以降低遺漏。AI
+能協助整理檢查項目，但每一項仍要由作者或編輯確認，尤其是平台規則、檔案格式、價格與權利資訊。</p>
+<p>一本書從想法到上架，會經過許多小任務。只要其中一個環節漏掉，就可能影響讀者體驗或上架流程。檢查表的價值，是把這些任務從腦中移到紙上，讓你逐項確認。</p>
+<p>檢查表也能讓後續更新更容易。當平台規則、工具版本或書籍內容改變時，你可以回到同一份清單，知道要重新檢查哪些項目。</p>
+<h2 id="實作流程-14">實作流程</h2>
+<ol type="1">
+<li>檢查主題定位是否清楚。</li>
+<li>檢查每章是否符合讀者需求。</li>
+<li>檢查 Markdown、EPUB 與 HTML 格式。</li>
+<li>檢查上架資料是否完整。</li>
+<li>檢查宣傳素材與後續更新計畫。</li>
+<li>標記需要人工查證的項目。</li>
+<li>出版後記錄讀者回饋，規劃下一版更新。</li>
+</ol>
+<h3 id="出版版本管理">出版版本管理</h3>
+<p>建議將出版流程拆成幾個版本，而不是等到全部完美才開始整理。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>狀態</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1</td>
+<td>章節骨架版</td>
+<td>確認主題、章節與資料夾結構</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>完整初稿版</td>
+<td>每章都有可讀內容與本章完成品</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>審稿版</td>
+<td>完成作者修稿、預讀與查證標記</td>
+</tr>
+<tr>
+<td>v0.4</td>
+<td>轉檔測試版</td>
+<td>EPUB、HTML 與 EPUBCheck 通過</td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>上架版</td>
+<td>封面、metadata、描述、價格與上架資料完成</td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>修正版</td>
+<td>根據讀者回饋與平台變化更新</td>
+</tr>
+</tbody>
+</table>
+<p>版本號不只是技術標籤，也是一種編輯判斷。它可以幫你知道現在的書是「可以讀」、「可以測試」還是「可以上架」。</p>
+<h3 id="一週快速完成版">一週快速完成版</h3>
+<p>如果你還沒有準備正式上架，可以先用一週完成一個 v0.2
+測試稿。這個版本只追求可讀、可修、可討論，不追求所有素材一次到位。</p>
+<table>
+<thead>
+<tr>
+<th>天數</th>
+<th>任務</th>
+<th>完成標準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 天</td>
+<td>定位</td>
+<td>寫出讀者、痛點、成果與書籍承諾</td>
+</tr>
+<tr>
+<td>第 2 天</td>
+<td>大綱</td>
+<td>完成主大綱與每章產出物</td>
+</tr>
+<tr>
+<td>第 3 天</td>
+<td>章節卡</td>
+<td>每章都有目標、問題、流程與查證項目</td>
+</tr>
+<tr>
+<td>第 4 天</td>
+<td>試寫</td>
+<td>完成一章完整初稿</td>
+</tr>
+<tr>
+<td>第 5 天</td>
+<td>審稿</td>
+<td>列出空泛、重複、缺案例與待查資訊</td>
+</tr>
+<tr>
+<td>第 6 天</td>
+<td>轉檔</td>
+<td>產生 <code>book.md</code>、HTML 或 EPUB 測試版</td>
+</tr>
+<tr>
+<td>第 7 天</td>
+<td>回饋</td>
+<td>找一位讀者試讀，整理下一版修訂清單</td>
+</tr>
+</tbody>
+</table>
+<p>快速版的目的不是取代正式檢查，而是避免你一直停在規劃階段。先做出一個小而完整的版本，後面的修訂才有依據。</p>
+<h3 id="主題檢查">主題檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目標讀者是否明確？</td>
+<td></td>
+</tr>
+<tr>
+<td>書籍承諾是否具體？</td>
+<td></td>
+</tr>
+<tr>
+<td>書名與副標是否能說明主題？</td>
+<td></td>
+</tr>
+<tr>
+<td>章節順序是否符合學習路徑？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否有明確差異化？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="內容檢查">內容檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每章是否有本章目標？</td>
+<td></td>
+</tr>
+<tr>
+<td>每章是否有實作流程？</td>
+<td></td>
+</tr>
+<tr>
+<td>每章是否有 AI 提示詞範例？</td>
+<td></td>
+</tr>
+<tr>
+<td>表格與清單是否可操作？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否刪除重複與空泛內容？</td>
+<td></td>
+</tr>
+<tr>
+<td>需要人工查證的資訊是否已標記？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="格式檢查">格式檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code> 章節是否完整？</td>
+<td></td>
+</tr>
+<tr>
+<td><code>book.md</code> 是否由腳本重新產生？</td>
+<td></td>
+</tr>
+<tr>
+<td><code>metadata.yaml</code> 是否完整？</td>
+<td></td>
+</tr>
+<tr>
+<td>HTML 是否可產生？</td>
+<td></td>
+</tr>
+<tr>
+<td>EPUB 是否可產生？</td>
+<td></td>
+</tr>
+<tr>
+<td>EPUBCheck 是否通過？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="上架檢查">上架檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作者姓名是否確認？</td>
+<td></td>
+</tr>
+<tr>
+<td>出版者資訊是否確認？</td>
+<td></td>
+</tr>
+<tr>
+<td>封面是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>書籍描述是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>類別、關鍵字、定價與預覽比例是否確認？需要人工查證</td>
+<td></td>
+</tr>
+<tr>
+<td>平台規則是否已查證？需要人工查證</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>【查證】正式上架前請確認：平台規則、價格、預覽比例、稅務、付款、類別、封面尺寸與可販售地區。</p>
+<h3 id="行銷檢查">行銷檢查</h3>
+<table>
+<thead>
+<tr>
+<th>檢查項目</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play Books 描述是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>Threads 文案是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>Facebook 貼文是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>LinkedIn 貼文是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>SEO 關鍵字清單是否完成？</td>
+<td></td>
+</tr>
+<tr>
+<td>是否規劃出版前與出版後宣傳節奏？</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="上架前-7-日檢查">上架前 7 日檢查</h3>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>任務</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-7</td>
+<td>確認 EPUBCheck 通過，並完成封面終稿</td>
+</tr>
+<tr>
+<td>D-6</td>
+<td>檢查 metadata、作者介紹與書籍描述</td>
+</tr>
+<tr>
+<td>D-5</td>
+<td>人工查證平台規則、價格、預覽比例與類別</td>
+</tr>
+<tr>
+<td>D-4</td>
+<td>完成 Google Play Books 上架資料草稿</td>
+</tr>
+<tr>
+<td>D-3</td>
+<td>準備 Threads、Facebook、LinkedIn 宣傳文案</td>
+</tr>
+<tr>
+<td>D-2</td>
+<td>找一位讀者或同儕快速檢查試讀內容</td>
+</tr>
+<tr>
+<td>D-1</td>
+<td>備份 EPUB、封面、metadata 與上架文案</td>
+</tr>
+</tbody>
+</table>
+<h3 id="上架後-30-日更新計畫">上架後 30 日更新計畫</h3>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>任務</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 週</td>
+<td>收集讀者問題與錯字回報</td>
+</tr>
+<tr>
+<td>第 2 週</td>
+<td>檢查描述與關鍵字是否需要調整</td>
+</tr>
+<tr>
+<td>第 3 週</td>
+<td>整理可延伸成文章或社群貼文的章節</td>
+</tr>
+<tr>
+<td>第 4 週</td>
+<td>決定是否發布 v1.1 修正版</td>
+</tr>
+</tbody>
+</table>
+<h3 id="作者自評問題">作者自評問題</h3>
+<p>出版前，請用 10 分鐘回答以下問題：</p>
+<ul>
+<li>這本書最適合哪一類讀者？</li>
+<li>讀者讀完後，最少應該能完成哪一件事？</li>
+<li>哪一章最能代表本書價值？</li>
+<li>哪一章仍需要下一版補強？</li>
+<li>哪些資訊已標記【查證】，但尚未人工確認？</li>
+<li>如果明天上架，我最擔心讀者在哪裡卡住？</li>
+</ul>
+<h2 id="ai-提示詞範例-14">AI 提示詞範例</h2>
+<pre class="text"><code>請根據以下電子書專案資料，建立出版前檢查表。
+
+請分成：
+1. 主題
+2. 內容
+3. 格式
+4. 上架
+5. 行銷
+6. 後續更新
+
+請標記需要人工查證的項目，尤其是平台規則、價格、格式、授權與工具版本。</code></pre>
+<h3 id="更新計畫提示詞">更新計畫提示詞</h3>
+<pre class="text"><code>請根據以下電子書內容，建立出版後 90 天更新計畫。
+
+請包含：
+1. 讀者回饋收集方式
+2. 需要定期查證的資訊
+3. 可新增的案例
+4. 可延伸的文章或課程
+5. 下一版修訂優先順序</code></pre>
+<h2 id="常見錯誤-14">常見錯誤</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>錯誤</th>
+<th>問題</th>
+<th>改進方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>沒有總檢查</td>
+<td>容易漏掉檔案或資料</td>
+<td>建立固定 checklist</td>
+</tr>
+<tr>
+<td>出版後不更新</td>
+<td>工具與平台資訊會過時</td>
+<td>設定更新週期</td>
+</tr>
+<tr>
+<td>檢查責任不清</td>
+<td>問題沒有人處理</td>
+<td>為每類項目指定負責人</td>
+</tr>
+<tr>
+<td>把轉檔成功當成出版完成</td>
+<td>上架與行銷資料仍可能不足</td>
+<td>同時檢查內容、格式與上架資料</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本章完成品-14">本章完成品</h2>
+<p>完成本章後，你應該得到：</p>
+<ul>
+<li>一份出版前總檢查表。</li>
+<li>一份需要人工查證的總清單。</li>
+<li>一份出版後 90 天更新計畫。</li>
+<li>一份版本發布表。</li>
+<li>一份上架前 7 日檢查表。</li>
+<li>一份上架後 30 日更新計畫。</li>
+<li>一個可以決定是否上架的最後判斷依據。</li>
+</ul>
+<h2 id="本章小結-14">本章小結</h2>
+<ul>
+<li>檢查表讓出版流程更穩定。</li>
+<li>上架與平台資訊需要人工查證。</li>
+<li>出版後仍應持續更新與維護。</li>
+<li>出版前要同時檢查主題、內容、格式、上架與行銷。</li>
+<li>下一版更新應該根據讀者回饋與平台變化安排。</li>
+</ul>
+</body>
+</html>

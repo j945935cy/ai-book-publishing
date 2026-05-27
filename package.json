@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "cover:png": "node scripts/render_cover.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}

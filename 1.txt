@@ -1,0 +1,427 @@
+下面這份可以直接存成 GitHub repo 根目錄的 PROJECT_PROMPT.md，給 Codex 讀取與執行。
+
+# PROJECT_PROMPT.md
+
+# 專案名稱
+
+用 AI 出版一本書：從構想到上架的實戰工作流
+
+# 專案目標
+
+建立一本完整的教學型電子書專案，主題為《用 AI 出版一本書》。
+
+本專案要從 GitHub repo 開始，建立可長期維護的電子書製作流程，包含：
+
+- 書籍企劃
+- 章節大綱
+- Markdown 原稿
+- EPUB 製作
+- HTML 網站版
+- Google Play Books 上架資料
+- 社群宣傳文案
+- 封面與插圖需求清單
+- 自動化轉檔流程
+
+# 目標讀者
+
+本書主要讀者為：
+
+- 想出書但不知道流程的知識工作者
+- 想用 AI 做知識變現的人
+- 想經營個人品牌的創作者
+- 教師、講師、顧問、部落客
+- 想用 ChatGPT / Codex / Gemini / NotebookLM 輔助出版的人
+
+# 核心定位
+
+這不是一本單純介紹 AI 工具的書。
+
+這本書要教讀者如何把 AI 變成出版助理，完成從「想法」到「電子書上架」的完整流程。
+
+# Repo 結構
+
+請建立以下資料夾與檔案：
+
+```text
+ai-book-publishing/
+├── README.md
+├── PROJECT_PROMPT.md
+├── AGENTS.md
+├── book.md
+├── metadata.yaml
+├── src/
+│   ├── 00-preface.md
+│   ├── 01-why-ai-publishing.md
+│   ├── 02-book-positioning.md
+│   ├── 03-outline-with-ai.md
+│   ├── 04-writing-with-ai.md
+│   ├── 05-editing-and-review.md
+│   ├── 06-cover-and-illustrations.md
+│   ├── 07-epub-production.md
+│   ├── 08-google-play-books.md
+│   ├── 09-seo-and-marketing.md
+│   ├── 10-multi-platform-content.md
+│   └── 11-final-checklist.md
+├── assets/
+│   ├── cover/
+│   ├── images/
+│   └── screenshots/
+├── prompts/
+│   ├── book-planning.md
+│   ├── outline-generation.md
+│   ├── chapter-writing.md
+│   ├── editing.md
+│   ├── cover-prompt.md
+│   ├── marketing-copy.md
+│   └── google-play-metadata.md
+├── marketing/
+│   ├── google-play-description.md
+│   ├── threads-posts.md
+│   ├── facebook-post.md
+│   ├── linkedin-post.md
+│   └── seo-keywords.md
+├── scripts/
+│   ├── build_epub.ps1
+│   ├── build_html.ps1
+│   └── check_epub.ps1
+├── output/
+└── docs/
+    └── index.html
+書籍章節規劃
+
+請依下列章節建立 Markdown 初稿。
+
+前言：為什麼現在適合用 AI 出書？
+
+重點：
+
+AI 讓個人出版門檻大幅降低
+但 AI 不會自動幫你完成一本好書
+真正重要的是流程、定位、編輯與驗證
+本書教的是完整出版工作流
+第 1 章：AI 出版不是叫 AI 幫你亂寫
+
+重點：
+
+AI 出版的常見誤解
+AI 適合協助哪些工作
+人類作者仍然要負責的部分
+品質、原創性與責任
+第 2 章：選題與讀者定位
+
+重點：
+
+如何找出有市場的主題
+如何定義目標讀者
+如何設計書名、副標與賣點
+如何避免寫成沒人想看的書
+第 3 章：用 AI 產生大綱
+
+重點：
+
+如何從想法變成章節架構
+如何讓 AI 產生多版本大綱
+如何比較與修正大綱
+如何設計學習型、實戰型、工具型書籍架構
+第 4 章：用 AI 協助寫稿
+
+重點：
+
+如何寫章節提示詞
+如何要求 AI 產生範例、步驟、表格
+如何維持語氣一致
+如何避免 AI 內容空泛
+第 5 章：校對、審稿與內容驗證
+
+重點：
+
+AI 初稿不等於完成稿
+如何用 AI 做自我審稿
+如何設計初學者預讀
+如何檢查事實錯誤與過時資訊
+第 6 章：封面與插圖設計
+
+重點：
+
+封面的行銷功能
+如何寫 AI 生圖提示詞
+如何規劃章節插圖
+如何建立插圖需求清單
+第 7 章：製作 EPUB
+
+重點：
+
+Markdown 到 EPUB 的流程
+metadata.yaml 的用途
+Pandoc 基本操作
+EPUBCheck 檢查
+Sigil 微調
+第 8 章：Google Play Books 上架
+
+重點：
+
+書籍描述
+作者介紹
+類別與關鍵字
+預覽比例
+定價策略
+上架前檢查表
+第 9 章：SEO 與社群宣傳
+
+重點：
+
+書名 SEO
+Google Books 搜尋曝光
+Threads 宣傳
+Facebook 宣傳
+LinkedIn 宣傳
+部落格導流
+第 10 章：一本書，多平台內容轉換
+
+重點：
+
+書籍內容轉成文章
+書籍內容轉成簡報
+書籍內容轉成課程
+書籍內容轉成短文案
+書籍內容轉成工作坊
+第 11 章：AI 出版完整檢查表
+
+重點：
+
+主題檢查
+內容檢查
+格式檢查
+上架檢查
+行銷檢查
+後續更新計畫
+寫作風格
+
+請遵守以下寫作風格：
+
+使用繁體中文
+使用台灣常用語
+適合初學者閱讀
+語氣清楚、實用、中立
+避免過度誇張的行銷語氣
+不使用 emoji
+每章都要有小節標題
+多用條列、表格與實作步驟
+避免空泛口號
+儘量提供可直接操作的範例
+每章格式
+
+每章請使用以下格式：
+
+# 第 X 章：章名
+
+## 本章目標
+
+- 目標 1
+- 目標 2
+- 目標 3
+
+## 核心觀念
+
+說明本章的主要概念。
+
+## 實作流程
+
+1. 步驟一
+2. 步驟二
+3. 步驟三
+
+## AI 提示詞範例
+
+```text
+請你扮演一位電子書企劃編輯……
+常見錯誤
+錯誤	問題	改進方式
+錯誤範例	問題說明	改進建議
+本章小結
+
+用 3 到 5 點整理本章重點。
+
+
+# README.md 內容需求
+
+README.md 請包含：
+
+- 專案簡介
+- 本書目標
+- 適合讀者
+- Repo 結構說明
+- 如何產生 EPUB
+- 如何產生 HTML
+- 如何新增章節
+- 後續開發計畫
+
+# AGENTS.md 內容需求
+
+請建立 AGENTS.md，作為 AI 協作規則。
+
+內容包含：
+
+- Codex 的工作原則
+- 不要一次大幅改動所有章節
+- 修改前先理解現有架構
+- 保持繁體中文
+- 保持 Markdown 格式乾淨
+- 不要加入未經確認的事實
+- 涉及平台規則、價格、上架流程時，標記「需要人工查證」
+- 不要刪除原稿，除非明確要求
+- 所有輸出檔案放入 output/
+- 網站版放入 docs/
+
+# metadata.yaml 內容需求
+
+請建立 metadata.yaml：
+
+```yaml
+title: "用 AI 出版一本書"
+subtitle: "從主題規劃、AI 寫稿、EPUB 製作到 Google Play Books 上架"
+author: "請填入作者姓名"
+language: "zh-TW"
+publisher: "Happy eBook"
+rights: "All rights reserved."
+description: "一本寫給知識工作者、教師、講師與個人創作者的 AI 出版實戰指南。"
+book.md 內容需求
+
+book.md 請作為全書合併入口，依序 include 或整理各章節內容。
+
+如果無法使用 include，請建立合併版架構，並標註每章來源檔案。
+
+prompts 資料夾需求
+
+請建立可重複使用的提示詞模板：
+
+book-planning.md
+
+用途：協助作者規劃書籍主題、讀者與賣點。
+
+outline-generation.md
+
+用途：協助產生章節大綱。
+
+chapter-writing.md
+
+用途：協助撰寫單一章節。
+
+editing.md
+
+用途：協助校對、重寫與檢查邏輯。
+
+cover-prompt.md
+
+用途：協助產生封面設計提示詞。
+
+marketing-copy.md
+
+用途：協助產生社群宣傳文案。
+
+google-play-metadata.md
+
+用途：協助產生 Google Play Books 上架資料。
+
+marketing 資料夾需求
+
+請建立以下行銷素材初稿：
+
+Google Play Books 書籍描述
+Threads 宣傳串文
+Facebook 貼文
+LinkedIn 貼文
+SEO 關鍵字清單
+scripts 資料夾需求
+
+請建立 PowerShell 腳本：
+
+build_epub.ps1
+
+功能：
+
+使用 Pandoc 將 book.md 轉成 EPUB
+輸出到 output/
+檔名為 ai-book-publishing.epub
+build_html.ps1
+
+功能：
+
+使用 Pandoc 將 book.md 轉成 HTML
+輸出到 docs/index.html
+check_epub.ps1
+
+功能：
+
+呼叫 EPUBCheck 檢查 output/ai-book-publishing.epub
+若找不到 EPUBCheck，顯示安裝提醒
+自動化限制
+
+請注意：
+
+不要假設使用者已安裝 Pandoc
+不要假設使用者已安裝 EPUBCheck
+腳本中需要提供清楚錯誤訊息
+不要覆蓋重要原稿，除非明確要求
+output/ 可重建
+src/ 原稿不可任意刪除
+第一階段任務
+
+請先完成以下工作：
+
+建立 repo 基本結構
+建立 README.md
+建立 AGENTS.md
+建立 metadata.yaml
+建立 book.md
+建立 src/ 所有章節檔案
+每章先寫出完整架構與簡短初稿
+建立 prompts/ 提示詞模板
+建立 marketing/ 初稿
+建立 scripts/ PowerShell 腳本
+第二階段任務
+
+完成第一階段後，再進行：
+
+擴寫每章內容
+增加實作範例
+補上提示詞案例
+增加表格與流程圖文字版
+補上每章小結
+檢查語氣一致性
+產生可轉 EPUB 的完整 book.md
+第三階段任務
+
+最後進行：
+
+檢查 Markdown 格式
+測試 EPUB 轉檔
+測試 HTML 轉檔
+產生上架用描述
+產生社群宣傳素材
+產生封面與插圖需求清單
+建立 final-checklist.md
+成功條件
+
+本專案完成後，應該具備：
+
+一份可閱讀的完整電子書初稿
+一套 AI 出版提示詞模板
+一套 EPUB 製作流程
+一套 Google Play Books 上架資料草稿
+一套社群宣傳文案
+一個可部署到 GitHub Pages 的 HTML 網站版
+一個可長期擴充的出版專案 repo
+
+你可以先在 GitHub 建 repo，例如：
+
+```text
+ai-book-publishing
+
+然後把這份貼成：
+
+PROJECT_PROMPT.md
+
+再對 Codex 下：
+
+請閱讀 PROJECT_PROMPT.md，依照第一階段任務建立完整專案結構與初稿。

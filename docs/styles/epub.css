@@ -1,0 +1,71 @@
+html,
+body {
+  background-color: #f4f9ff;
+  color: #16324f;
+}
+
+body {
+  font-family: "Noto Sans CJK TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3 {
+  color: #0f4c81;
+}
+
+h1 {
+  border-bottom: 1px solid #b9d8f2;
+  padding-bottom: 0.25em;
+}
+
+a {
+  color: #0b63a8;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #b9d8f2;
+  padding: 0.45em 0.6em;
+  vertical-align: top;
+}
+
+th {
+  background-color: #e5f2ff;
+  color: #123a5f;
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background-color: #f8fbff;
+}
+
+blockquote {
+  border-left: 4px solid #8fc1ee;
+  color: #244764;
+  margin-left: 0;
+  padding-left: 1em;
+}
+
+code {
+  background-color: #eaf5ff;
+  color: #15395a;
+}
+
+pre {
+  background-color: #eef7ff;
+  border: 1px solid #c7def2;
+  padding: 0.8em;
+}
+
+.titlepage .publisher,
+.titlepage .rights {
+  display: none;
+}
